@@ -1,3 +1,16 @@
 {
-  "adminPassword": "admin123"
+  "adminPassword": "admin123",
+  "cloud": {
+    "enabled": true,
+    "adminEmail": "nlpcbachhop@gmail.com",
+    "firebasePassword": "baodeptrai01",
+    "firebase": {
+      "apiKey": "AIzaSyBDcAXSlY7L2DFrlwB69cYoKh2sRJS61sE",
+      "authDomain": "banggia-bf916.firebaseapp.com",
+      "projectId": "banggia-bf916",
+      "messagingSenderId": "105846823932",
+      "appId": "1:105846823932:web:2138af441390c36cb07079",
+      "measurementId": "G-ZZLBBLKRMG"
+    }
+  }
 }

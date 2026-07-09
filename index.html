@@ -5,8 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#1e3a5f">
   <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
   <title>An Tín Lộc - Bảng Giá & Sale</title>
-  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="node_modules/xlsx/dist/xlsx.full.min.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <!-- <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-storage-compat.js"></script> -->
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -1201,6 +1206,24 @@
       color: #fff;
     }
 
+    .sync-badge {
+      font-size: .75rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 12px;
+      margin-left: auto;
+      flex-shrink: 0;
+      display: none;
+    }
+
+    body.is-admin .sync-badge.visible { display: inline-block; }
+
+    .sync-badge.idle { background: rgba(255,255,255,.15); color: #cbd5e1; }
+    .sync-badge.saving { background: #f59e0b; color: #fff; }
+    .sync-badge.saved { background: #16a34a; color: #fff; }
+    .sync-badge.error { background: #dc2626; color: #fff; }
+    .sync-badge.offline { background: rgba(255,255,255,.1); color: #94a3b8; }
+
     .product-card.admin-card { position: relative; }
 
     .product-card .card-edit-btn {
@@ -1379,6 +1402,7 @@
   <div class="admin-bar" id="adminBar">
     <div class="admin-bar-inner">
       <span class="admin-bar-label">⚙️ Admin</span>
+      <span class="sync-badge offline visible" id="syncBadge">☁️ Chưa bật cloud</span>
       <button class="btn btn-admin" id="btnAddProduct">➕ Thêm SP</button>
       <button class="btn btn-admin" id="btnImportExcel">📂 Import Excel</button>
       <button class="btn btn-admin" id="btnImportJson">📥 Nhập JSON</button>
@@ -1543,6 +1567,11 @@
     let currentModalSection = null;
     let currentModalSectionIndex = 0;
 
+    let firebaseAuth = null;
+    let firestore = null;
+    // let firebaseStorage = null;
+    let cloudInitialized = false;
+
     const catalog = document.getElementById('catalog');
     const loadingState = document.getElementById('loadingState');
     const toolbar = document.getElementById('toolbar');
@@ -1603,6 +1632,154 @@
 
     function getPrimaryPriceLabel(section) {
       return getPriceColumns(section)[0] || 'GIÁ LẺ';
+    }
+
+    // ── Cloud Sync (Firebase) ──
+
+    function isCloudEnabled() {
+      return Boolean(adminConfig.cloud?.enabled && adminConfig.cloud?.firebase?.projectId);
+    }
+
+    function isCloudReady() {
+      return cloudInitialized && isCloudEnabled();
+    }
+
+    function updateSyncBadge(state, text) {
+      const badge = document.getElementById('syncBadge');
+      if (!badge) return;
+      badge.className = 'sync-badge visible ' + state;
+      badge.textContent = text;
+    }
+
+    async function initCloud() {
+      if (!isCloudEnabled()) {
+        updateSyncBadge('offline', '☁️ Cloud: tắt');
+        return false;
+      }
+      try {
+        if (!firebase.apps.length) {
+          firebase.initializeApp(adminConfig.cloud.firebase);
+        }
+        firebaseAuth = firebase.auth();
+        firestore = firebase.firestore();
+        // firebaseStorage = firebase.storage();
+        cloudInitialized = true;
+        updateSyncBadge('idle', '☁️ Cloud sẵn sàng');
+        return true;
+      } catch (err) {
+        console.error('Firebase init error:', err);
+        updateSyncBadge('error', '☁️ Lỗi cloud');
+        return false;
+      }
+    }
+
+    async function signInCloud() {
+      if (!isCloudReady()) return;
+      const { adminEmail, firebasePassword } = adminConfig.cloud;
+      if (!adminEmail || !firebasePassword) {
+        throw new Error('Thiếu adminEmail hoặc firebasePassword trong config.json');
+      }
+      if (firebaseAuth.currentUser) return;
+      await firebaseAuth.signInWithEmailAndPassword(adminEmail, firebasePassword);
+    }
+
+    async function signOutCloud() {
+      if (firebaseAuth?.currentUser) {
+        await firebaseAuth.signOut();
+      }
+    }
+
+    async function fetchCloudCatalog() {
+      if (!isCloudReady()) return null;
+      const doc = await firestore.collection('catalog').doc('main').get();
+      return doc.exists ? doc.data() : null;
+    }
+
+    function refreshCatalogMeta() {
+      if (!catalogData) return;
+      catalogData.generatedAt = new Date().toISOString();
+      catalogData.totalProducts = catalogData.sections.reduce(
+        (sum, s) => sum + s.products.filter(p => !p.hidden).length, 0
+      );
+    }
+
+   // --- CẤU HÌNH CLOUDINARY ---
+const CLOUDINARY_CLOUD_NAME = 'xavvtq6z'; // VD: 'dxtjxxx'
+const CLOUDINARY_UPLOAD_PRESET = 'banggia_preset'; // VD: 'banggia_preset'
+
+async function uploadProductImage(productId, imageData) {
+  if (!imageData) return null;
+  // Nếu đã là link web (http) thay vì chuỗi base64 (data:image) thì giữ nguyên
+  if (!imageData.startsWith('data:')) return imageData;
+
+  // Cloudinary nhận trực tiếp chuỗi base64 mà không cần chuyển qua Blob
+  const formData = new FormData();
+  formData.append('file', imageData);
+  formData.append('upload_preset', CLOUDINARY_UPLOAD_PRESET);
+  formData.append('public_id', productId); // Đặt tên file trên cloud trùng với ID sản phẩm
+
+  const uploadUrl = `https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/image/upload`;
+
+  try {
+    const response = await fetch(uploadUrl, {
+      method: 'POST',
+      body: formData
+    });
+
+    if (!response.ok) {
+      throw new Error('Upload Cloudinary thất bại');
+    }
+
+    const data = await response.json();
+    return data.secure_url; // Trả về link ảnh HTTPS an toàn
+    
+  } catch (err) {
+    console.error('Lỗi Cloudinary:', err);
+    throw new Error('Không thể tải ảnh lên Cloudinary. Kiểm tra lại Cloud Name và Preset.');
+  }
+}
+
+    async function saveCloudCatalog(data) {
+      if (!isCloudReady()) return;
+      await signInCloud();
+      const payload = JSON.parse(JSON.stringify(data));
+      await firestore.collection('catalog').doc('main').set(payload);
+    }
+
+    async function persistCatalogChange(successMessage) {
+      if (!catalogData) return false;
+
+      refreshCatalogMeta();
+      saveDraft();
+
+      if (!isCloudReady() || !isAdminLoggedIn()) {
+        if (successMessage) showToast(successMessage + ' (chỉ lưu trên máy này — bật Cloud để khách thấy)');
+        return false;
+      }
+
+      try {
+        updateSyncBadge('saving', '☁️ Đang lưu...');
+        await saveCloudCatalog(catalogData);
+        updateSyncBadge('saved', '☁️ Đã cập nhật');
+        if (successMessage) showToast(successMessage);
+        setTimeout(() => {
+          if (isAdminLoggedIn()) updateSyncBadge('idle', '☁️ Cloud sẵn sàng');
+        }, 2500);
+        return true;
+      } catch (err) {
+        console.error('Cloud save error:', err);
+        updateSyncBadge('error', '☁️ Lỗi lưu');
+        showToast('Lỗi đồng bộ cloud: ' + err.message);
+        return false;
+      }
+    }
+
+    function pickNewerCatalog(a, b) {
+      if (!a) return b;
+      if (!b) return a;
+      const timeA = a.generatedAt || '';
+      const timeB = b.generatedAt || '';
+      return timeA >= timeB ? a : b;
     }
 
     function getProductInitials(name) {
@@ -2166,7 +2343,7 @@
       }
 
       const reader = new FileReader();
-      reader.onload = e => {
+      reader.onload = async e => {
         try {
           const data = new Uint8Array(e.target.result);
           const workbook = XLSX.read(data, { type: 'array' });
@@ -2178,9 +2355,8 @@
             return;
           }
           loadCatalog(buildCatalogData(sections, file.name));
-          saveDraft();
+          await persistCatalogChange('Đã import Excel & cập nhật!');
           uploadPanel.classList.remove('open');
-          showToast('Đã import Excel! Nhấn "Lưu & Tải JSON" để cập nhật lên web.');
         } catch (err) {
           showError('Không thể đọc file: ' + err.message);
         }
@@ -2238,16 +2414,22 @@
       if (e.target.id === 'loginOverlay') closeLoginModal();
     });
 
-    document.getElementById('loginSubmit').addEventListener('click', () => {
+    document.getElementById('loginSubmit').addEventListener('click', async () => {
       const password = document.getElementById('loginPassword').value;
       const loginError = document.getElementById('loginError');
-      if (password === adminConfig.adminPassword) {
+      if (password !== adminConfig.adminPassword) {
+        loginError.textContent = 'Mật khẩu không đúng';
+        loginError.classList.add('visible');
+        return;
+      }
+      try {
+        if (isCloudReady()) await signInCloud();
         setAdminSession();
         closeLoginModal();
         updateAdminUI();
-        showToast('Đăng nhập admin thành công!');
-      } else {
-        loginError.textContent = 'Mật khẩu không đúng';
+        showToast(isCloudReady() ? 'Đăng nhập thành công! Cloud sync đã bật.' : 'Đăng nhập admin thành công!');
+      } catch (err) {
+        loginError.textContent = 'Lỗi đăng nhập cloud: ' + err.message;
         loginError.classList.add('visible');
       }
     });
@@ -2256,9 +2438,11 @@
       if (e.key === 'Enter') document.getElementById('loginSubmit').click();
     });
 
-    document.getElementById('btnLogout').addEventListener('click', () => {
+    document.getElementById('btnLogout').addEventListener('click', async () => {
+      try { await signOutCloud(); } catch { /* ignore */ }
       clearAdminSession();
       updateAdminUI();
+      if (isCloudReady()) updateSyncBadge('idle', '☁️ Cloud sẵn sàng');
       showToast('Đã đăng xuất');
     });
 
@@ -2287,7 +2471,9 @@
       a.click();
       URL.revokeObjectURL(url);
       saveDraft();
-      showToast('Đã tải products.json! Upload file này lên GitHub để khách thấy thay đổi.');
+      showToast(isCloudReady()
+        ? 'Đã tải backup JSON (cloud đã tự đồng bộ)'
+        : 'Đã tải products.json! Upload lên GitHub để khách thấy thay đổi.');
     }
 
     document.getElementById('btnExportJson').addEventListener('click', exportCatalogJson);
@@ -2300,13 +2486,12 @@
       const file = e.target.files[0];
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = ev => {
+      reader.onload = async ev => {
         try {
           const data = JSON.parse(ev.target.result);
           if (!data.sections) throw new Error('File JSON không hợp lệ');
           loadCatalog(data);
-          saveDraft();
-          showToast('Đã nhập dữ liệu từ JSON');
+          await persistCatalogChange('Đã nhập JSON & cập nhật!');
         } catch (err) {
           showToast('Lỗi đọc JSON: ' + err.message);
         }
@@ -2315,16 +2500,15 @@
       e.target.value = '';
     });
 
-    document.getElementById('btnResetData').addEventListener('click', () => {
+    document.getElementById('btnResetData').addEventListener('click', async () => {
       if (!baseCatalogData) {
         showToast('Không có dữ liệu gốc để khôi phục');
         return;
       }
-      if (confirm('Khôi phục dữ liệu gốc từ products.json? Mọi thay đổi chưa xuất sẽ mất.')) {
-        loadCatalog(JSON.parse(JSON.stringify(baseCatalogData)));
-        localStorage.removeItem(DRAFT_STORAGE_KEY);
-        showToast('Đã khôi phục dữ liệu gốc');
-      }
+      if (!confirm('Khôi phục dữ liệu gốc từ products.json? Mọi thay đổi sẽ mất.')) return;
+      loadCatalog(JSON.parse(JSON.stringify(baseCatalogData)));
+      localStorage.removeItem(DRAFT_STORAGE_KEY);
+      await persistCatalogChange('Đã khôi phục dữ liệu gốc');
     });
 
     // ── Edit Product ──
@@ -2465,7 +2649,7 @@
       updateEditImagePreview(null);
     });
 
-    document.getElementById('editForm').addEventListener('submit', e => {
+    document.getElementById('editForm').addEventListener('submit', async e => {
       e.preventDefault();
       if (!editingProduct || !catalogData) return;
 
@@ -2498,10 +2682,6 @@
       editingProduct.hidden = document.getElementById('editHidden').checked;
       editingProduct.prices = prices;
 
-      if (pendingImage !== undefined) {
-        editingProduct.image = pendingImage;
-      }
-
       if (isNewProduct) {
         const maxStt = targetSection.products.reduce((m, p) => Math.max(m, parseInt(p.stt) || 0), 0);
         editingProduct.stt = String(maxStt + 1);
@@ -2509,28 +2689,42 @@
         targetSection.products.push(editingProduct);
       }
 
-      saveDraft();
+      if (pendingImage !== undefined) {
+        if (pendingImage === null) {
+          editingProduct.image = null;
+        } else if (pendingImage.startsWith('data:')) {
+          try {
+            showToast('Đang upload ảnh...');
+            editingProduct.image = await uploadProductImage(editingProduct.id, pendingImage);
+          } catch (err) {
+            showToast('Lỗi upload ảnh: ' + err.message + ' — lưu sản phẩm không kèm ảnh cloud.');
+            editingProduct.image = null;
+          }
+        } else {
+          editingProduct.image = pendingImage;
+        }
+      }
+
+      await persistCatalogChange(isNewProduct ? 'Đã thêm sản phẩm!' : 'Đã lưu thay đổi!');
       closeEditModal();
       closeModal();
       updateStats();
       renderCategoryNav();
       renderCatalog();
-      showToast(isNewProduct ? 'Đã thêm sản phẩm!' : 'Đã lưu thay đổi!');
     });
 
-    document.getElementById('editDelete').addEventListener('click', () => {
+    document.getElementById('editDelete').addEventListener('click', async () => {
       if (!editingProduct || !confirm('Xóa sản phẩm này?')) return;
       const section = catalogData.sections.find(s => s.id === editingSectionId);
       if (section) {
         section.products = section.products.filter(p => p.id !== editingProduct.id);
       }
-      saveDraft();
+      await persistCatalogChange('Đã xóa sản phẩm');
       closeEditModal();
       closeModal();
       updateStats();
       renderCategoryNav();
       renderCatalog();
-      showToast('Đã xóa sản phẩm');
     });
 
     document.getElementById('btnAddProduct').addEventListener('click', () => {
@@ -2577,18 +2771,31 @@
         }
       } catch { /* use default password */ }
 
+      await initCloud();
+
       if (isAdminLoggedIn()) {
         document.body.classList.add('is-admin');
+        if (isCloudReady()) {
+          try { await signInCloud(); } catch { /* will retry on save */ }
+        }
       }
 
-      let data = null;
-
+      let localData = null;
       try {
         const res = await fetch('products.json');
-        if (!res.ok) throw new Error('not found');
-        data = await res.json();
-        loadCatalog(data, { isBase: true });
-      } catch {
+        if (res.ok) localData = await res.json();
+      } catch { /* no local file */ }
+
+      let cloudData = null;
+      if (isCloudReady()) {
+        try {
+          cloudData = await fetchCloudCatalog();
+        } catch (err) {
+          console.warn('Cloud fetch failed:', err);
+        }
+      }
+
+      if (!localData && !cloudData) {
         loadingState.innerHTML = `
           <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1">
             <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"/>
@@ -2598,16 +2805,17 @@
         return;
       }
 
-      if (isAdminLoggedIn()) {
+      const chosen = pickNewerCatalog(cloudData, localData);
+      loadCatalog(chosen);
+      if (localData) {
+        baseCatalogData = JSON.parse(JSON.stringify(localData));
+      }
+
+      if (!cloudData && localData && isCloudReady() && isAdminLoggedIn()) {
         try {
-          const draft = localStorage.getItem(DRAFT_STORAGE_KEY);
-          if (draft) {
-            const draftData = JSON.parse(draft);
-            if (draftData.generatedAt >= (data.generatedAt || '')) {
-              loadCatalog(draftData);
-            }
-          }
-        } catch { /* ignore corrupt draft */ }
+          await saveCloudCatalog(catalogData);
+          updateSyncBadge('saved', '☁️ Đã đẩy lên cloud');
+        } catch { /* ignore */ }
       }
     }
 
