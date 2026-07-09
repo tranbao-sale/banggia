@@ -1,0 +1,4106 @@
+{
+  "generatedAt": "2026-07-09T07:05:16.010Z",
+  "sourceFile": "Copy of BẢNG GIÁ NL CTY AN TÍN LỘC T7.2026.xls",
+  "company": "CÔNG TY TNHH AN TÍN LỘC",
+  "hotline": "0839 865 869 - 0563 547 360",
+  "totalProducts": 239,
+  "sections": [
+    {
+      "id": "siro-cac-loai",
+      "title": "SIRO CÁC LOẠI",
+      "displayTitle": "SIRO CÁC LOẠI",
+      "note": "",
+      "columns": [
+        "STT",
+        "TÊN SP",
+        "GIÁ LẺ",
+        "GIÁ 1 TH",
+        "GIÁ 3 TH",
+        "GIÁ 5 TH"
+      ],
+      "products": [
+        {
+          "id": "siro-cac-loai-1-siro-torani-cac-mui",
+          "stt": "1",
+          "name": "Siro Torani các mùi",
+          "slug": "siro-torani-cac-mui",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 183000,
+          "prices": {
+            "GIÁ LẺ": 183000,
+            "GIÁ 1 TH": 180000,
+            "GIÁ 3 TH": 178000,
+            "GIÁ 5 TH": null
+          }
+        },
+        {
+          "id": "siro-cac-loai-2-siro-monin-cac-mui",
+          "stt": "2",
+          "name": "Siro Monin các mùi",
+          "slug": "siro-monin-cac-mui",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 220000,
+          "prices": {
+            "GIÁ LẺ": 220000,
+            "GIÁ 1 TH": 210000,
+            "GIÁ 3 TH": 205000,
+            "GIÁ 5 TH": null
+          }
+        },
+        {
+          "id": "siro-cac-loai-3-siro-tessi-cac-mui",
+          "stt": "3",
+          "name": "Siro Tessi các mùi",
+          "slug": "siro-tessi-cac-mui",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 192000,
+          "prices": {
+            "GIÁ LẺ": 192000,
+            "GIÁ 1 TH": 190000,
+            "GIÁ 3 TH": 188000,
+            "GIÁ 5 TH": null
+          }
+        },
+        {
+          "id": "siro-cac-loai-4-siro-davinci-cac-mui",
+          "stt": "4",
+          "name": "Siro Davinci các mùi",
+          "slug": "siro-davinci-cac-mui",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 185000,
+          "prices": {
+            "GIÁ LẺ": 185000,
+            "GIÁ 1 TH": 180000,
+            "GIÁ 3 TH": 178000,
+            "GIÁ 5 TH": null
+          }
+        },
+        {
+          "id": "siro-cac-loai-5-siro-maulin-2-5kg-dao-vai-dau",
+          "stt": "5",
+          "name": "Siro Maulin 2.5kg đào, vải, dâu…..",
+          "slug": "siro-maulin-2-5kg-dao-vai-dau",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 225000,
+          "prices": {
+            "GIÁ LẺ": 225000,
+            "GIÁ 1 TH": 220000,
+            "GIÁ 3 TH": 215000,
+            "GIÁ 5 TH": null
+          }
+        },
+        {
+          "id": "siro-cac-loai-6-siro-maulin-1-3kg-vani-hat-de-caramel",
+          "stt": "6",
+          "name": "Siro maulin 1.3kg Vani, hạt dẻ, caramel",
+          "slug": "siro-maulin-1-3kg-vani-hat-de-caramel",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 226000,
+          "prices": {
+            "GIÁ LẺ": 226000,
+            "GIÁ 1 TH": 220000,
+            "GIÁ 3 TH": 217000,
+            "GIÁ 5 TH": null
+          }
+        },
+        {
+          "id": "siro-cac-loai-7-siro-wing-dao-vai-dau",
+          "stt": "7",
+          "name": "Siro Wing đào, vải, dâu",
+          "slug": "siro-wing-dao-vai-dau",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 250000,
+          "prices": {
+            "GIÁ LẺ": 250000,
+            "GIÁ 1 TH": 245000,
+            "GIÁ 3 TH": 240000,
+            "GIÁ 5 TH": null
+          }
+        },
+        {
+          "id": "siro-cac-loai-8-siro-wing-kumquat",
+          "stt": "8",
+          "name": "Siro wing Kumquat",
+          "slug": "siro-wing-kumquat",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 260000,
+          "prices": {
+            "GIÁ LẺ": 260000,
+            "GIÁ 1 TH": 255000,
+            "GIÁ 3 TH": 252000,
+            "GIÁ 5 TH": null
+          }
+        },
+        {
+          "id": "siro-cac-loai-9-siro-dingfong-thai",
+          "stt": "9",
+          "name": "Siro Dingfong Thái",
+          "slug": "siro-dingfong-thai",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 65000,
+          "prices": {
+            "GIÁ LẺ": 65000,
+            "GIÁ 1 TH": 62000,
+            "GIÁ 3 TH": 61000,
+            "GIÁ 5 TH": null
+          }
+        },
+        {
+          "id": "siro-cac-loai-10-sun-up-1l",
+          "stt": "10",
+          "name": "Sun Up 1L",
+          "slug": "sun-up-1l",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 115000,
+          "prices": {
+            "GIÁ LẺ": 115000,
+            "GIÁ 1 TH": 110000,
+            "GIÁ 3 TH": 108000,
+            "GIÁ 5 TH": null
+          }
+        },
+        {
+          "id": "siro-cac-loai-11-siro-hestia-la-dua-mang-cau",
+          "stt": "11",
+          "name": "Siro Hestia lá dứa, mãng cầu..",
+          "slug": "siro-hestia-la-dua-mang-cau",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 135000,
+          "prices": {
+            "GIÁ LẺ": 135000,
+            "GIÁ 1 TH": 130000,
+            "GIÁ 3 TH": 128000,
+            "GIÁ 5 TH": null
+          }
+        },
+        {
+          "id": "siro-cac-loai-12-siro-hestia-coc-vang-thom-mang-cut",
+          "stt": "12",
+          "name": "Siro Hestia cóc vàng, thơm, măng cụt…",
+          "slug": "siro-hestia-coc-vang-thom-mang-cut",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 142000,
+          "prices": {
+            "GIÁ LẺ": 142000,
+            "GIÁ 1 TH": 139000,
+            "GIÁ 3 TH": 135000,
+            "GIÁ 5 TH": null
+          }
+        },
+        {
+          "id": "siro-cac-loai-13-siro-wonderful-kim-quat-buoi-do-chanh-mat-ong",
+          "stt": "13",
+          "name": "Siro Wonderful Kim quất, Bưởi đỏ, Chanh, Mật ong",
+          "slug": "siro-wonderful-kim-quat-buoi-do-chanh-mat-ong",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 155000,
+          "prices": {
+            "GIÁ LẺ": 155000,
+            "GIÁ 1 TH": 150000,
+            "GIÁ 3 TH": 145000,
+            "GIÁ 5 TH": null
+          }
+        },
+        {
+          "id": "siro-cac-loai-14-siro-luu-dedu-1kg",
+          "stt": "14",
+          "name": "Siro Lựu Dedu 1kg",
+          "slug": "siro-luu-dedu-1kg",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 132000,
+          "prices": {
+            "GIÁ LẺ": 132000,
+            "GIÁ 1 TH": 130000,
+            "GIÁ 3 TH": 125000,
+            "GIÁ 5 TH": null
+          }
+        },
+        {
+          "id": "siro-cac-loai-15-siro-luu-lermao-1kg",
+          "stt": "15",
+          "name": "Siro Lựu Lermao 1kg",
+          "slug": "siro-luu-lermao-1kg",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 139000,
+          "prices": {
+            "GIÁ LẺ": 139000,
+            "GIÁ 1 TH": 137000,
+            "GIÁ 3 TH": 135000,
+            "GIÁ 5 TH": null
+          }
+        },
+        {
+          "id": "siro-cac-loai-16-siro-bi-dao-casa",
+          "stt": "16",
+          "name": "Siro bí đao casa",
+          "slug": "siro-bi-dao-casa",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 165000,
+          "prices": {
+            "GIÁ LẺ": 165000,
+            "GIÁ 1 TH": 160000,
+            "GIÁ 3 TH": 157000,
+            "GIÁ 5 TH": null
+          }
+        },
+        {
+          "id": "siro-cac-loai-17-siro-freshey",
+          "stt": "17",
+          "name": "Siro Freshey",
+          "slug": "siro-freshey",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 78000,
+          "prices": {
+            "GIÁ LẺ": 78000,
+            "GIÁ 1 TH": 75000,
+            "GIÁ 3 TH": 72000,
+            "GIÁ 5 TH": null
+          }
+        },
+        {
+          "id": "siro-cac-loai-18-siro-wonderful-bi-dao",
+          "stt": "18",
+          "name": "Siro Wonderful Bí Đao",
+          "slug": "siro-wonderful-bi-dao",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 172000,
+          "prices": {
+            "GIÁ LẺ": 172000,
+            "GIÁ 1 TH": 170000,
+            "GIÁ 3 TH": 160000,
+            "GIÁ 5 TH": null
+          }
+        },
+        {
+          "id": "siro-cac-loai-19-siro-boduo-2l",
+          "stt": "19",
+          "name": "Siro Boduo 2L",
+          "slug": "siro-boduo-2l",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 135000,
+          "prices": {
+            "GIÁ LẺ": 135000,
+            "GIÁ 1 TH": 130000,
+            "GIÁ 3 TH": 128000,
+            "GIÁ 5 TH": null
+          }
+        },
+        {
+          "id": "siro-cac-loai-20-siro-golden-2l",
+          "stt": "20",
+          "name": "Siro golden 2L",
+          "slug": "siro-golden-2l",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 145000,
+          "prices": {
+            "GIÁ LẺ": 145000,
+            "GIÁ 1 TH": 140000,
+            "GIÁ 3 TH": 138000,
+            "GIÁ 5 TH": null
+          }
+        },
+        {
+          "id": "siro-cac-loai-21-siro-golden-1l",
+          "stt": "21",
+          "name": "Siro Golden 1L",
+          "slug": "siro-golden-1l",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 83000,
+          "prices": {
+            "GIÁ LẺ": 83000,
+            "GIÁ 1 TH": 80000,
+            "GIÁ 3 TH": 79000,
+            "GIÁ 5 TH": null
+          }
+        },
+        {
+          "id": "siro-cac-loai-22-siro-golden-dam-dac",
+          "stt": "22",
+          "name": "Siro Golden ĐẬM ĐẶC",
+          "slug": "siro-golden-dam-dac",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 62000,
+          "prices": {
+            "GIÁ LẺ": 62000,
+            "GIÁ 1 TH": 60000,
+            "GIÁ 3 TH": 58000,
+            "GIÁ 5 TH": null
+          }
+        },
+        {
+          "id": "siro-cac-loai-23-siro-golden-mama-700ml",
+          "stt": "23",
+          "name": "Siro Golden mama 700ML",
+          "slug": "siro-golden-mama-700ml",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 55000,
+          "prices": {
+            "GIÁ LẺ": 55000,
+            "GIÁ 1 TH": 53000,
+            "GIÁ 3 TH": 52000,
+            "GIÁ 5 TH": null
+          }
+        },
+        {
+          "id": "siro-cac-loai-24-siro-oster-hat-de",
+          "stt": "24",
+          "name": "Siro Oster hạt dẻ…",
+          "slug": "siro-oster-hat-de",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 155000,
+          "prices": {
+            "GIÁ LẺ": 155000,
+            "GIÁ 1 TH": 150000,
+            "GIÁ 3 TH": 145000,
+            "GIÁ 5 TH": null
+          }
+        },
+        {
+          "id": "siro-cac-loai-25-siro-longbech-740ml-cac-mui-luu-anh-dao-nhan-dau-viet-quat",
+          "stt": "25",
+          "name": "Siro Longbech 740ml các mùi Lựu, Anh đào, Nhãn, Dâu, Việt quất….",
+          "slug": "siro-longbech-740ml-cac-mui-luu-anh-dao-nhan-dau-viet-quat",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 100000,
+          "prices": {
+            "GIÁ LẺ": 100000,
+            "GIÁ 1 TH": 98000,
+            "GIÁ 3 TH": 95000,
+            "GIÁ 5 TH": null
+          }
+        },
+        {
+          "id": "siro-cac-loai-26-siro-longbech-740ml-cac-mui-yuzu-dua-non-chanh-vi-chua-ngot-com-chay-la-dua-vani-caramel-hat-de",
+          "stt": "26",
+          "name": "Siro Longbech 740ml các mùi Yuzu, Dừa non, Chanh vị chua ngọt, Cơm cháy, Lá dứa, Vani, Caramel, Hạt dẻ….",
+          "slug": "siro-longbech-740ml-cac-mui-yuzu-dua-non-chanh-vi-chua-ngot-com-chay-la-dua-vani-caramel-hat-de",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 133000,
+          "prices": {
+            "GIÁ LẺ": 133000,
+            "GIÁ 1 TH": 130000,
+            "GIÁ 3 TH": 127000,
+            "GIÁ 5 TH": null
+          }
+        },
+        {
+          "id": "siro-cac-loai-27-siro-ohla-chai-nhua-780ml",
+          "stt": "27",
+          "name": "Siro Ohla chai nhựa 780ml",
+          "slug": "siro-ohla-chai-nhua-780ml",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 58000,
+          "prices": {
+            "GIÁ LẺ": 58000,
+            "GIÁ 1 TH": 56000,
+            "GIÁ 3 TH": 54000,
+            "GIÁ 5 TH": null
+          }
+        },
+        {
+          "id": "siro-cac-loai-24-siro-ohla-chai-thuy-tinh-780ml",
+          "stt": "24",
+          "name": "Siro Ohla chai thủy tinh 780ml",
+          "slug": "siro-ohla-chai-thuy-tinh-780ml",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 137000,
+          "prices": {
+            "GIÁ LẺ": 137000,
+            "GIÁ 1 TH": 130000,
+            "GIÁ 3 TH": 128000,
+            "GIÁ 5 TH": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "siro-duong-den",
+      "title": "SIRO ĐƯỜNG ĐEN  - ZALO 0839 865 869",
+      "displayTitle": "SIRO ĐƯỜNG ĐEN",
+      "note": "",
+      "columns": [
+        "STT",
+        "TÊN SP",
+        "GIÁ LẺ",
+        "GIÁ 1 TH",
+        "GIÁ 3 TH",
+        "GIÁ 5 TH"
+      ],
+      "products": [
+        {
+          "id": "siro-duong-den-1-siro-wing-2-5kg",
+          "stt": "1",
+          "name": "Siro Wing 2.5kg",
+          "slug": "siro-wing-2-5kg",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 260000,
+          "prices": {
+            "GIÁ LẺ": 260000,
+            "GIÁ 1 TH": 255000,
+            "GIÁ 3 TH": 252000,
+            "GIÁ 5 TH": null
+          }
+        },
+        {
+          "id": "siro-duong-den-2-siro-maulin-1-3kg",
+          "stt": "2",
+          "name": "Siro Maulin 1.3kg",
+          "slug": "siro-maulin-1-3kg",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 225000,
+          "prices": {
+            "GIÁ LẺ": 225000,
+            "GIÁ 1 TH": 220000,
+            "GIÁ 3 TH": 218000,
+            "GIÁ 5 TH": null
+          }
+        },
+        {
+          "id": "siro-duong-den-3-siro-eurodeli-2-5kg",
+          "stt": "3",
+          "name": "Siro Eurodeli 2.5kg",
+          "slug": "siro-eurodeli-2-5kg",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 270000,
+          "prices": {
+            "GIÁ LẺ": 270000,
+            "GIÁ 1 TH": 265000,
+            "GIÁ 3 TH": 262000,
+            "GIÁ 5 TH": null
+          }
+        },
+        {
+          "id": "siro-duong-den-4-siro-tuan-cuong-phat-2l",
+          "stt": "4",
+          "name": "Siro Tuấn Cường Phát 2L",
+          "slug": "siro-tuan-cuong-phat-2l",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 135000,
+          "prices": {
+            "GIÁ LẺ": 135000,
+            "GIÁ 1 TH": 132000,
+            "GIÁ 3 TH": 130000,
+            "GIÁ 5 TH": null
+          }
+        },
+        {
+          "id": "siro-duong-den-5-siro-wonderful-2-5kg",
+          "stt": "5",
+          "name": "Siro Wonderful 2.5kg",
+          "slug": "siro-wonderful-2-5kg",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 210000,
+          "prices": {
+            "GIÁ LẺ": 210000,
+            "GIÁ 1 TH": 205000,
+            "GIÁ 3 TH": 188000,
+            "GIÁ 5 TH": null
+          }
+        },
+        {
+          "id": "siro-duong-den-6-duong-den-nap-cam-1-3kg",
+          "stt": "6",
+          "name": "Đường đen nắp cam 1.3kg",
+          "slug": "duong-den-nap-cam-1-3kg",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 80000,
+          "prices": {
+            "GIÁ LẺ": 80000,
+            "GIÁ 1 TH": 75000,
+            "GIÁ 3 TH": 74000,
+            "GIÁ 5 TH": null
+          }
+        },
+        {
+          "id": "siro-duong-den-7-siro-chanti-1kg",
+          "stt": "7",
+          "name": "Siro Chanti 1kg",
+          "slug": "siro-chanti-1kg",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 120000,
+          "prices": {
+            "GIÁ LẺ": 120000,
+            "GIÁ 1 TH": 118000,
+            "GIÁ 3 TH": 117000,
+            "GIÁ 5 TH": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "duong-den-hat",
+      "title": "ĐƯỜNG ĐEN HẠT  - ZALO 0839 865 869",
+      "displayTitle": "ĐƯỜNG ĐEN HẠT",
+      "note": "",
+      "columns": [
+        "STT",
+        "TÊN SP",
+        "GIÁ LẺ",
+        "GIÁ 1 TH",
+        "GIÁ 3 TH",
+        "GIÁ 5 TH"
+      ],
+      "products": [
+        {
+          "id": "duong-den-hat-1-duong-den-monita",
+          "stt": "1",
+          "name": "Đường đen Monita",
+          "slug": "duong-den-monita",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 58000,
+          "prices": {
+            "GIÁ LẺ": 58000,
+            "GIÁ 1 TH": 55000,
+            "GIÁ 3 TH": 52000,
+            "GIÁ 5 TH": null
+          }
+        },
+        {
+          "id": "duong-den-hat-2-duong-tuan-cuong-phat",
+          "stt": "2",
+          "name": "Đường Tuấn Cường Phát",
+          "slug": "duong-tuan-cuong-phat",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 55000,
+          "prices": {
+            "GIÁ LẺ": 55000,
+            "GIÁ 1 TH": 50000,
+            "GIÁ 3 TH": 49000,
+            "GIÁ 5 TH": null
+          }
+        },
+        {
+          "id": "duong-den-hat-3-duong-dl-wonderful",
+          "stt": "3",
+          "name": "Đường ĐL Wonderful",
+          "slug": "duong-dl-wonderful",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 84000,
+          "prices": {
+            "GIÁ LẺ": 84000,
+            "GIÁ 1 TH": 82000,
+            "GIÁ 3 TH": 80000,
+            "GIÁ 5 TH": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "dao-hop",
+      "title": "ĐÀO HỘP - ZALO 0839 865 869",
+      "displayTitle": "ĐÀO HỘP",
+      "note": "",
+      "columns": [
+        "STT",
+        "TÊN SP",
+        "GIÁ LẺ",
+        "GIÁ 1 TH",
+        "GIÁ 3 TH",
+        "GIÁ 5 TH"
+      ],
+      "products": [
+        {
+          "id": "dao-hop-1-dao-countree-425gr",
+          "stt": "1",
+          "name": "Đào countree 425gr",
+          "slug": "dao-countree-425gr",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 20000,
+          "prices": {
+            "GIÁ LẺ": 20000,
+            "GIÁ 1 TH": 19000,
+            "GIÁ 3 TH": 18000,
+            "GIÁ 5 TH": 17000
+          }
+        },
+        {
+          "id": "dao-hop-2-dao-rhodes-825gr",
+          "stt": "2",
+          "name": "Đào rhodes 825gr",
+          "slug": "dao-rhodes-825gr",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 64000,
+          "prices": {
+            "GIÁ LẺ": 64000,
+            "GIÁ 1 TH": 62000,
+            "GIÁ 3 TH": 60000,
+            "GIÁ 5 TH": 59000
+          }
+        },
+        {
+          "id": "dao-hop-3-dao-ohla-900gr",
+          "stt": "3",
+          "name": "Đào Ohla 900gr",
+          "slug": "dao-ohla-900gr",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 58000,
+          "prices": {
+            "GIÁ LẺ": 58000,
+            "GIÁ 1 TH": null,
+            "GIÁ 3 TH": null,
+            "GIÁ 5 TH": null
+          }
+        },
+        {
+          "id": "dao-hop-4-dao-coutree-825gr",
+          "stt": "4",
+          "name": "Đào coutree 825gr",
+          "slug": "dao-coutree-825gr",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 33000,
+          "prices": {
+            "GIÁ LẺ": 33000,
+            "GIÁ 1 TH": 31000,
+            "GIÁ 3 TH": 30000,
+            "GIÁ 5 TH": 29000
+          }
+        },
+        {
+          "id": "dao-hop-5-dao-rich-825gr",
+          "stt": "5",
+          "name": "Đào rich 825gr",
+          "slug": "dao-rich-825gr",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 33000,
+          "prices": {
+            "GIÁ LẺ": 33000,
+            "GIÁ 1 TH": 30000,
+            "GIÁ 3 TH": 29000,
+            "GIÁ 5 TH": 28000
+          }
+        },
+        {
+          "id": "dao-hop-6-dao-thai-boddod-825gr",
+          "stt": "6",
+          "name": "Đào thái Boddod 825gr",
+          "slug": "dao-thai-boddod-825gr",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 33000,
+          "prices": {
+            "GIÁ LẺ": 33000,
+            "GIÁ 1 TH": 30000,
+            "GIÁ 3 TH": 29000,
+            "GIÁ 5 TH": 28000
+          }
+        }
+      ]
+    },
+    {
+      "id": "vai-hop",
+      "title": "VẢI HỘP - ZALO 0839 865 869",
+      "displayTitle": "VẢI HỘP",
+      "note": "",
+      "columns": [
+        "STT",
+        "TÊN SP",
+        "GIÁ LẺ",
+        "GIÁ 1 TH",
+        "GIÁ 3 TH",
+        "GIÁ 5 TH"
+      ],
+      "products": [
+        {
+          "id": "vai-hop-1-vai-thieu-atl",
+          "stt": "1",
+          "name": "Vải thiều ATL",
+          "slug": "vai-thieu-atl",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 32000,
+          "prices": {
+            "GIÁ LẺ": 32000,
+            "GIÁ 1 TH": 30000,
+            "GIÁ 3 TH": 30000,
+            "GIÁ 5 TH": 29000
+          }
+        },
+        {
+          "id": "vai-hop-2-vai-tim",
+          "stt": "2",
+          "name": "Vải TIM",
+          "slug": "vai-tim",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 34000,
+          "prices": {
+            "GIÁ LẺ": 34000,
+            "GIÁ 1 TH": 33000,
+            "GIÁ 3 TH": 32000,
+            "GIÁ 5 TH": 31000
+          }
+        },
+        {
+          "id": "vai-hop-3-vai-rich",
+          "stt": "3",
+          "name": "Vải rich",
+          "slug": "vai-rich",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 32000,
+          "prices": {
+            "GIÁ LẺ": 32000,
+            "GIÁ 1 TH": 30000,
+            "GIÁ 3 TH": 30000,
+            "GIÁ 5 TH": 29000
+          }
+        }
+      ]
+    },
+    {
+      "id": "hat-sen",
+      "title": "HẠT SEN  - ZALO 0839 865 869",
+      "displayTitle": "HẠT SEN",
+      "note": "",
+      "columns": [
+        "STT",
+        "TÊN SP",
+        "GIÁ LẺ",
+        "GIÁ 1 TH",
+        "GIÁ 3 TH",
+        "GIÁ 5 TH"
+      ],
+      "products": [
+        {
+          "id": "hat-sen-1-hat-sen-duong-phen-230gr",
+          "stt": "1",
+          "name": "Hạt sen Đường Phèn 230gr",
+          "slug": "hat-sen-duong-phen-230gr",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 58000,
+          "prices": {
+            "GIÁ LẺ": 58000,
+            "GIÁ 1 TH": 55000,
+            "GIÁ 3 TH": 54000,
+            "GIÁ 5 TH": 53000
+          }
+        },
+        {
+          "id": "hat-sen-2-hat-sen-tim-210gr",
+          "stt": "2",
+          "name": "Hạt sen TIM 210gr",
+          "slug": "hat-sen-tim-210gr",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 58000,
+          "prices": {
+            "GIÁ LẺ": 58000,
+            "GIÁ 1 TH": 55000,
+            "GIÁ 3 TH": 54000,
+            "GIÁ 5 TH": 53000
+          }
+        },
+        {
+          "id": "hat-sen-3-hat-sen-rich-210gr",
+          "stt": "3",
+          "name": "Hạt sen Rich 210gr",
+          "slug": "hat-sen-rich-210gr",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 58000,
+          "prices": {
+            "GIÁ LẺ": 58000,
+            "GIÁ 1 TH": 55000,
+            "GIÁ 3 TH": 54000,
+            "GIÁ 5 TH": 53000
+          }
+        },
+        {
+          "id": "hat-sen-4-hat-sen-wonderful",
+          "stt": "4",
+          "name": "Hạt sen Wonderful",
+          "slug": "hat-sen-wonderful",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 98000,
+          "prices": {
+            "GIÁ LẺ": 98000,
+            "GIÁ 1 TH": 95000,
+            "GIÁ 3 TH": 90000,
+            "GIÁ 5 TH": 87000
+          }
+        },
+        {
+          "id": "hat-sen-5-hat-sen-minchung",
+          "stt": "5",
+          "name": "Hạt sen Minchung",
+          "slug": "hat-sen-minchung",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 135000,
+          "prices": {
+            "GIÁ LẺ": 135000,
+            "GIÁ 1 TH": 132000,
+            "GIÁ 3 TH": 130000,
+            "GIÁ 5 TH": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "nhan-chom-hop",
+      "title": "NHÃN - CHÔM HỘP  - ZALO 0839 865 869",
+      "displayTitle": "NHÃN - CHÔM HỘP",
+      "note": "",
+      "columns": [
+        "STT",
+        "TÊN SP",
+        "GIÁ LẺ",
+        "GIÁ 1 TH",
+        "GIÁ 3 TH",
+        "GIÁ 5 TH"
+      ],
+      "products": [
+        {
+          "id": "nhan-chom-hop-1-nhan-thai-yifong",
+          "stt": "1",
+          "name": "Nhãn thái Yifong",
+          "slug": "nhan-thai-yifong",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 3000,
+          "prices": {
+            "GIÁ LẺ": 3000,
+            "GIÁ 1 TH": 42000,
+            "GIÁ 3 TH": 41000,
+            "GIÁ 5 TH": 40000
+          }
+        },
+        {
+          "id": "nhan-chom-hop-3-nhan-nif-l1",
+          "stt": "3",
+          "name": "Nhãn Nif L1",
+          "slug": "nhan-nif-l1",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 39000,
+          "prices": {
+            "GIÁ LẺ": 39000,
+            "GIÁ 1 TH": 38000,
+            "GIÁ 3 TH": 37000,
+            "GIÁ 5 TH": 36000
+          }
+        },
+        {
+          "id": "nhan-chom-hop-4-nhan-thai-boddo",
+          "stt": "4",
+          "name": "Nhãn thái Boddo",
+          "slug": "nhan-thai-boddo",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 42000,
+          "prices": {
+            "GIÁ LẺ": 42000,
+            "GIÁ 1 TH": 40000,
+            "GIÁ 3 TH": 39000,
+            "GIÁ 5 TH": 37000
+          }
+        },
+        {
+          "id": "nhan-chom-hop-5-nhan-rich",
+          "stt": "5",
+          "name": "Nhãn rich",
+          "slug": "nhan-rich",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 40000,
+          "prices": {
+            "GIÁ LẺ": 40000,
+            "GIÁ 1 TH": 38000,
+            "GIÁ 3 TH": 37000,
+            "GIÁ 5 TH": 36000
+          }
+        },
+        {
+          "id": "nhan-chom-hop-6-chom-chom-rich",
+          "stt": "6",
+          "name": "Chôm chôm rich",
+          "slug": "chom-chom-rich",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 52000,
+          "prices": {
+            "GIÁ LẺ": 52000,
+            "GIÁ 1 TH": 50000,
+            "GIÁ 3 TH": 48000,
+            "GIÁ 5 TH": 47000
+          }
+        },
+        {
+          "id": "nhan-chom-hop-7-chom-chom-thai-con-voi",
+          "stt": "7",
+          "name": "Chôm chôm thái con voi",
+          "slug": "chom-chom-thai-con-voi",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 55000,
+          "prices": {
+            "GIÁ LẺ": 55000,
+            "GIÁ 1 TH": 54000,
+            "GIÁ 3 TH": 53000,
+            "GIÁ 5 TH": 52000
+          }
+        }
+      ]
+    },
+    {
+      "id": "3q-trang-va-caramel-olong",
+      "title": "3Q TRẮNG VÀ CARAMEL - OLONG - ZALO 0839 865 869",
+      "displayTitle": "3Q TRẮNG VÀ CARAMEL - OLONG",
+      "note": "",
+      "columns": [
+        "STT",
+        "TÊN SP",
+        "GIÁ LẺ",
+        "GIÁ 1 TH",
+        "GIÁ 3 TH",
+        "GIÁ 5 TH"
+      ],
+      "products": [
+        {
+          "id": "3q-trang-va-caramel-olong-1-3q-zion-trang",
+          "stt": "1",
+          "name": "3q zion trắng",
+          "slug": "3q-zion-trang",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 48000,
+          "prices": {
+            "GIÁ LẺ": 48000,
+            "GIÁ 1 TH": 47000,
+            "GIÁ 3 TH": 46000,
+            "GIÁ 5 TH": 45000
+          }
+        },
+        {
+          "id": "3q-trang-va-caramel-olong-2-3q-zion-caramel",
+          "stt": "2",
+          "name": "3q zion caramel",
+          "slug": "3q-zion-caramel",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 51000,
+          "prices": {
+            "GIÁ LẺ": 51000,
+            "GIÁ 1 TH": 50000,
+            "GIÁ 3 TH": 49000,
+            "GIÁ 5 TH": 48000
+          }
+        },
+        {
+          "id": "3q-trang-va-caramel-olong-3-3q-eurodeli-trang-dl",
+          "stt": "3",
+          "name": "3q Eurodeli trắng ĐL",
+          "slug": "3q-eurodeli-trang-dl",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 135000,
+          "prices": {
+            "GIÁ LẺ": 135000,
+            "GIÁ 1 TH": 130000,
+            "GIÁ 3 TH": 129000,
+            "GIÁ 5 TH": 128000
+          }
+        },
+        {
+          "id": "3q-trang-va-caramel-olong-4-3q-eurodeli-caramel-dl",
+          "stt": "4",
+          "name": "3q Eurodeli caramel ĐL",
+          "slug": "3q-eurodeli-caramel-dl",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 141000,
+          "prices": {
+            "GIÁ LẺ": 141000,
+            "GIÁ 1 TH": 136000,
+            "GIÁ 3 TH": 135000,
+            "GIÁ 5 TH": 134000
+          }
+        },
+        {
+          "id": "3q-trang-va-caramel-olong-5-3q-sea-jelly",
+          "stt": "5",
+          "name": "3q sea jelly",
+          "slug": "3q-sea-jelly",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 48000,
+          "prices": {
+            "GIÁ LẺ": 48000,
+            "GIÁ 1 TH": 46000,
+            "GIÁ 3 TH": 44000,
+            "GIÁ 5 TH": 43000
+          }
+        },
+        {
+          "id": "3q-trang-va-caramel-olong-6-3q-ok-trang",
+          "stt": "6",
+          "name": "3q Ok trắng",
+          "slug": "3q-ok-trang",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 57000,
+          "prices": {
+            "GIÁ LẺ": 57000,
+            "GIÁ 1 TH": 55000,
+            "GIÁ 3 TH": 54000,
+            "GIÁ 5 TH": 53000
+          }
+        },
+        {
+          "id": "3q-trang-va-caramel-olong-7-3q-ok-caramel-2kg",
+          "stt": "7",
+          "name": "3q Ok Caramel 2kg",
+          "slug": "3q-ok-caramel-2kg",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 57000,
+          "prices": {
+            "GIÁ LẺ": 57000,
+            "GIÁ 1 TH": 55000,
+            "GIÁ 3 TH": 54000,
+            "GIÁ 5 TH": 53000
+          }
+        },
+        {
+          "id": "3q-trang-va-caramel-olong-8-3q-ok-olong",
+          "stt": "8",
+          "name": "3q Ok olong",
+          "slug": "3q-ok-olong",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 66000,
+          "prices": {
+            "GIÁ LẺ": 66000,
+            "GIÁ 1 TH": 64000,
+            "GIÁ 3 TH": 63000,
+            "GIÁ 5 TH": 62000
+          }
+        },
+        {
+          "id": "3q-trang-va-caramel-olong-9-3q-sky-trang",
+          "stt": "9",
+          "name": "3q Sky trắng",
+          "slug": "3q-sky-trang",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 73000,
+          "prices": {
+            "GIÁ LẺ": 73000,
+            "GIÁ 1 TH": 70000,
+            "GIÁ 3 TH": 69000,
+            "GIÁ 5 TH": 68000
+          }
+        },
+        {
+          "id": "3q-trang-va-caramel-olong-10-3q-sky-olong",
+          "stt": "10",
+          "name": "3q Sky olong",
+          "slug": "3q-sky-olong",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 85000,
+          "prices": {
+            "GIÁ LẺ": 85000,
+            "GIÁ 1 TH": 82000,
+            "GIÁ 3 TH": 80000,
+            "GIÁ 5 TH": 79000
+          }
+        },
+        {
+          "id": "3q-trang-va-caramel-olong-11-3q-yo-jelly",
+          "stt": "11",
+          "name": "3q Yo Jelly",
+          "slug": "3q-yo-jelly",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 55000,
+          "prices": {
+            "GIÁ LẺ": 55000,
+            "GIÁ 1 TH": 52000,
+            "GIÁ 3 TH": 51000,
+            "GIÁ 5 TH": 50000
+          }
+        },
+        {
+          "id": "3q-trang-va-caramel-olong-12-3q-yo-caramel",
+          "stt": "12",
+          "name": "3q Yo Caramel",
+          "slug": "3q-yo-caramel",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 58000,
+          "prices": {
+            "GIÁ LẺ": 58000,
+            "GIÁ 1 TH": 55000,
+            "GIÁ 3 TH": 53000,
+            "GIÁ 5 TH": 52000
+          }
+        },
+        {
+          "id": "3q-trang-va-caramel-olong-13-3q-sumi",
+          "stt": "13",
+          "name": "3q Sumi",
+          "slug": "3q-sumi",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 45000,
+          "prices": {
+            "GIÁ LẺ": 45000,
+            "GIÁ 1 TH": 44000,
+            "GIÁ 3 TH": 42000,
+            "GIÁ 5 TH": 41000
+          }
+        },
+        {
+          "id": "3q-trang-va-caramel-olong-14-3q-bibi",
+          "stt": "14",
+          "name": "3q bibi",
+          "slug": "3q-bibi",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 48000,
+          "prices": {
+            "GIÁ LẺ": 48000,
+            "GIÁ 1 TH": 46000,
+            "GIÁ 3 TH": 44000,
+            "GIÁ 5 TH": 43000
+          }
+        },
+        {
+          "id": "3q-trang-va-caramel-olong-15-3q-olong-ok",
+          "stt": "15",
+          "name": "3q Olong OK",
+          "slug": "3q-olong-ok",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 68000,
+          "prices": {
+            "GIÁ LẺ": 68000,
+            "GIÁ 1 TH": 66000,
+            "GIÁ 3 TH": 65000,
+            "GIÁ 5 TH": 62000
+          }
+        },
+        {
+          "id": "3q-trang-va-caramel-olong-16-3q-olong-sky",
+          "stt": "16",
+          "name": "3q Olong Sky",
+          "slug": "3q-olong-sky",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 73000,
+          "prices": {
+            "GIÁ LẺ": 73000,
+            "GIÁ 1 TH": 71000,
+            "GIÁ 3 TH": 70000,
+            "GIÁ 5 TH": null
+          }
+        },
+        {
+          "id": "3q-trang-va-caramel-olong-17-3q-olong-sumi",
+          "stt": "17",
+          "name": "3q Olong Sumi",
+          "slug": "3q-olong-sumi",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 48000,
+          "prices": {
+            "GIÁ LẺ": 48000,
+            "GIÁ 1 TH": 46000,
+            "GIÁ 3 TH": null,
+            "GIÁ 5 TH": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "tran-chau-den",
+      "title": "TRÂN CHÂU ĐEN  - ZALO 0839 865 869",
+      "displayTitle": "TRÂN CHÂU ĐEN",
+      "note": "",
+      "columns": [
+        "STT",
+        "TÊN SP",
+        "GIÁ LẺ",
+        "GIÁ 1 TH",
+        "GIÁ 3 TH",
+        "GIÁ 5 TH"
+      ],
+      "products": [
+        {
+          "id": "tran-chau-den-1-andes-3kg-dl",
+          "stt": "1",
+          "name": "Andes 3kg - ĐL",
+          "slug": "andes-3kg-dl",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 170000,
+          "prices": {
+            "GIÁ LẺ": 170000,
+            "GIÁ 1 TH": 165000,
+            "GIÁ 3 TH": null,
+            "GIÁ 5 TH": null
+          }
+        },
+        {
+          "id": "tran-chau-den-2-tran-chau-3a-3kg-6-tui-thung",
+          "stt": "2",
+          "name": "Trân châu 3A - 3kg (6 túi thùng)",
+          "slug": "tran-chau-3a-3kg-6-tui-thung",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 105000,
+          "prices": {
+            "GIÁ LẺ": 105000,
+            "GIÁ 1 TH": 97650,
+            "GIÁ 3 TH": null,
+            "GIÁ 5 TH": 94500
+          }
+        },
+        {
+          "id": "tran-chau-den-3-wing-3kg",
+          "stt": "3",
+          "name": "Wing 3kg",
+          "slug": "wing-3kg",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 80000,
+          "prices": {
+            "GIÁ LẺ": 80000,
+            "GIÁ 1 TH": 79000,
+            "GIÁ 3 TH": 78000,
+            "GIÁ 5 TH": 75000
+          }
+        },
+        {
+          "id": "tran-chau-den-4-kunhan-3kg",
+          "stt": "4",
+          "name": "Kunhan 3kg",
+          "slug": "kunhan-3kg",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 85000,
+          "prices": {
+            "GIÁ LẺ": 85000,
+            "GIÁ 1 TH": 80000,
+            "GIÁ 3 TH": 78000,
+            "GIÁ 5 TH": 75000
+          }
+        },
+        {
+          "id": "tran-chau-den-5-gia-uy-2kg",
+          "stt": "5",
+          "name": "Gia uy 2kg",
+          "slug": "gia-uy-2kg",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 60000,
+          "prices": {
+            "GIÁ LẺ": 60000,
+            "GIÁ 1 TH": 59000,
+            "GIÁ 3 TH": 58000,
+            "GIÁ 5 TH": 57000
+          }
+        },
+        {
+          "id": "tran-chau-den-6-douxian-1kg",
+          "stt": "6",
+          "name": "Douxian 1kg",
+          "slug": "douxian-1kg",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 35000,
+          "prices": {
+            "GIÁ LẺ": 35000,
+            "GIÁ 1 TH": 33000,
+            "GIÁ 3 TH": 32000,
+            "GIÁ 5 TH": 31000
+          }
+        },
+        {
+          "id": "tran-chau-den-7-douxian-3kg",
+          "stt": "7",
+          "name": "Douxian 3kg",
+          "slug": "douxian-3kg",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 97000,
+          "prices": {
+            "GIÁ LẺ": 97000,
+            "GIÁ 1 TH": 95000,
+            "GIÁ 3 TH": 94000,
+            "GIÁ 5 TH": 93000
+          }
+        },
+        {
+          "id": "tran-chau-den-8-wonderful-1kg",
+          "stt": "8",
+          "name": "Wonderful 1kg",
+          "slug": "wonderful-1kg",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 40000,
+          "prices": {
+            "GIÁ LẺ": 40000,
+            "GIÁ 1 TH": 38000,
+            "GIÁ 3 TH": 37000,
+            "GIÁ 5 TH": 36000
+          }
+        }
+      ]
+    },
+    {
+      "id": "tran-chau-hoang-kim",
+      "title": "TRÂN CHÂU HOÀNG KIM - ZALO 0839 865 869",
+      "displayTitle": "TRÂN CHÂU HOÀNG KIM",
+      "note": "",
+      "columns": [
+        "STT",
+        "TÊN SP",
+        "GIÁ LẺ",
+        "GIÁ 1 TH",
+        "GIÁ 3 TH",
+        "GIÁ 5 TH"
+      ],
+      "products": [
+        {
+          "id": "tran-chau-hoang-kim-1-andes-3kg-dl",
+          "stt": "1",
+          "name": "Andes 3kg - ĐL",
+          "slug": "andes-3kg-dl",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 175000,
+          "prices": {
+            "GIÁ LẺ": 175000,
+            "GIÁ 1 TH": 170000,
+            "GIÁ 3 TH": null,
+            "GIÁ 5 TH": null
+          }
+        },
+        {
+          "id": "tran-chau-hoang-kim-2-wonderful-1kg",
+          "stt": "2",
+          "name": "Wonderful 1kg",
+          "slug": "wonderful-1kg",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 40000,
+          "prices": {
+            "GIÁ LẺ": 40000,
+            "GIÁ 1 TH": 38000,
+            "GIÁ 3 TH": 37000,
+            "GIÁ 5 TH": 36000
+          }
+        },
+        {
+          "id": "tran-chau-hoang-kim-3-douxian-1kg",
+          "stt": "3",
+          "name": "Douxian 1kg",
+          "slug": "douxian-1kg",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 29000,
+          "prices": {
+            "GIÁ LẺ": 29000,
+            "GIÁ 1 TH": 28000,
+            "GIÁ 3 TH": 27500,
+            "GIÁ 5 TH": 27000
+          }
+        },
+        {
+          "id": "tran-chau-hoang-kim-4-douxian-3kg",
+          "stt": "4",
+          "name": "Douxian 3kg",
+          "slug": "douxian-3kg",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 85000,
+          "prices": {
+            "GIÁ LẺ": 85000,
+            "GIÁ 1 TH": 80000,
+            "GIÁ 3 TH": null,
+            "GIÁ 5 TH": null
+          }
+        },
+        {
+          "id": "tran-chau-hoang-kim-5-kunhan-3kg",
+          "stt": "5",
+          "name": "Kunhan 3kg",
+          "slug": "kunhan-3kg",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 90000,
+          "prices": {
+            "GIÁ LẺ": 90000,
+            "GIÁ 1 TH": 85000,
+            "GIÁ 3 TH": 82000,
+            "GIÁ 5 TH": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "bot-sua-bao-25kg-tui-1kg",
+      "title": "BỘT SỮA BAO 25KG - TÚI 1KG",
+      "displayTitle": "BỘT SỮA BAO 25KG - TÚI 1KG",
+      "note": "",
+      "columns": [
+        "STT",
+        "TÊN SP",
+        "1 BAO",
+        "3 BAO",
+        "5 BAO",
+        "10 BAO"
+      ],
+      "products": [
+        {
+          "id": "bot-sua-bao-25kg-tui-1kg-1-bot-sua-firma-25kg",
+          "stt": "1",
+          "name": "Bột sữa Firma 25kg",
+          "slug": "bot-sua-firma-25kg",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 2120000,
+          "prices": {
+            "1 BAO": 2120000,
+            "3 BAO": 2100000,
+            "5 BAO": 2080000,
+            "10 BAO": 2060000
+          }
+        },
+        {
+          "id": "bot-sua-bao-25kg-tui-1kg-2-bot-sua-kievit-25kg",
+          "stt": "2",
+          "name": "Bột sữa Kievit 25kg",
+          "slug": "bot-sua-kievit-25kg",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 1820000,
+          "prices": {
+            "1 BAO": 1820000,
+            "3 BAO": 1800000,
+            "5 BAO": 1790000,
+            "10 BAO": null
+          }
+        },
+        {
+          "id": "bot-sua-bao-25kg-tui-1kg-3-bot-sua-custum-25kg",
+          "stt": "3",
+          "name": "Bột sữa Custum 25kg",
+          "slug": "bot-sua-custum-25kg",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 1500000,
+          "prices": {
+            "1 BAO": 1500000,
+            "3 BAO": 1450000,
+            "5 BAO": 1420000,
+            "10 BAO": 1400000
+          }
+        },
+        {
+          "id": "bot-sua-bao-25kg-tui-1kg-4-bot-sua-super-lion-25kg",
+          "stt": "4",
+          "name": "Bột sữa super lion 25kg",
+          "slug": "bot-sua-super-lion-25kg",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 1820000,
+          "prices": {
+            "1 BAO": 1820000,
+            "3 BAO": 1800000,
+            "5 BAO": 1780000,
+            "10 BAO": 1740000
+          }
+        }
+      ]
+    },
+    {
+      "id": "bot-sua",
+      "title": "BỘT SỮA  - ZALO 0839 865 869",
+      "displayTitle": "BỘT SỮA",
+      "note": "",
+      "columns": [
+        "STT",
+        "TÊN SP",
+        "GIÁ LẺ",
+        "GIÁ 1 TH",
+        "GIÁ 3 TH",
+        "GIÁ 5 TH"
+      ],
+      "products": [
+        {
+          "id": "bot-sua-1-bot-sua-frima-1kg",
+          "stt": "1",
+          "name": "Bột sữa Frima 1kg",
+          "slug": "bot-sua-frima-1kg",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 105000,
+          "prices": {
+            "GIÁ LẺ": 105000,
+            "GIÁ 1 TH": 100000,
+            "GIÁ 3 TH": 95000,
+            "GIÁ 5 TH": 92000
+          }
+        },
+        {
+          "id": "bot-sua-2-bot-frima-1kg-tui-bong",
+          "stt": "2",
+          "name": "Bột frima 1kg (túi bóng)",
+          "slug": "bot-frima-1kg-tui-bong",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 105000,
+          "prices": {
+            "GIÁ LẺ": 105000,
+            "GIÁ 1 TH": 100000,
+            "GIÁ 3 TH": 95000,
+            "GIÁ 5 TH": 92000
+          }
+        },
+        {
+          "id": "bot-sua-3-bot-sua-kievit-1kg",
+          "stt": "3",
+          "name": "Bột sữa Kievit 1kg",
+          "slug": "bot-sua-kievit-1kg",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 89000,
+          "prices": {
+            "GIÁ LẺ": 89000,
+            "GIÁ 1 TH": 86000,
+            "GIÁ 3 TH": 84000,
+            "GIÁ 5 TH": 82000
+          }
+        },
+        {
+          "id": "bot-sua-4-bot-sua-mt35-1kg",
+          "stt": "4",
+          "name": "Bột sữa MT35 1kg",
+          "slug": "bot-sua-mt35-1kg",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 118000,
+          "prices": {
+            "GIÁ LẺ": 118000,
+            "GIÁ 1 TH": 117000,
+            "GIÁ 3 TH": 116000,
+            "GIÁ 5 TH": 115000
+          }
+        },
+        {
+          "id": "bot-sua-5-bot-sua-bone-1kg",
+          "stt": "5",
+          "name": "Bột sữa Bone 1kg",
+          "slug": "bot-sua-bone-1kg",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 74000,
+          "prices": {
+            "GIÁ LẺ": 74000,
+            "GIÁ 1 TH": 73000,
+            "GIÁ 3 TH": 71000,
+            "GIÁ 5 TH": 70000
+          }
+        },
+        {
+          "id": "bot-sua-6-bot-nang-10kg",
+          "stt": "6",
+          "name": "Bột năng 10kg",
+          "slug": "bot-nang-10kg",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 210000,
+          "prices": {
+            "GIÁ LẺ": 210000,
+            "GIÁ 1 TH": null,
+            "GIÁ 3 TH": 200000,
+            "GIÁ 5 TH": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "tra-den-hong-tra-tra-olong",
+      "title": "TRÀ ĐEN, HỒNG TRÀ, TRÀ OLONG - ZALO 0839 865 869",
+      "displayTitle": "TRÀ ĐEN, HỒNG TRÀ, TRÀ OLONG",
+      "note": "",
+      "columns": [
+        "STT",
+        "TÊN SP",
+        "GIÁ LẺ",
+        "GIÁ 1 TH",
+        "GIÁ 3 TH",
+        "GIÁ 5 TH"
+      ],
+      "products": [
+        {
+          "id": "tra-den-hong-tra-tra-olong-1-tra-king-do-1kg",
+          "stt": "1",
+          "name": "Trà King đỏ 1kg",
+          "slug": "tra-king-do-1kg",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 120000,
+          "prices": {
+            "GIÁ LẺ": 120000,
+            "GIÁ 1 TH": 115000,
+            "GIÁ 3 TH": 114000,
+            "GIÁ 5 TH": 112000
+          }
+        },
+        {
+          "id": "tra-den-hong-tra-tra-olong-2-tra-king-vang-1kg",
+          "stt": "2",
+          "name": "Trà King vàng 1kg",
+          "slug": "tra-king-vang-1kg",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 95000,
+          "prices": {
+            "GIÁ LẺ": 95000,
+            "GIÁ 1 TH": 92000,
+            "GIÁ 3 TH": 90000,
+            "GIÁ 5 TH": 89000
+          }
+        },
+        {
+          "id": "tra-den-hong-tra-tra-olong-3-tra-lai-king-1kg",
+          "stt": "3",
+          "name": "Trà lài King 1kg",
+          "slug": "tra-lai-king-1kg",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 145000,
+          "prices": {
+            "GIÁ LẺ": 145000,
+            "GIÁ 1 TH": 144000,
+            "GIÁ 3 TH": 142000,
+            "GIÁ 5 TH": 141000
+          }
+        },
+        {
+          "id": "tra-den-hong-tra-tra-olong-4-tra-olong-king-1kg",
+          "stt": "4",
+          "name": "Trà olong King 1kg",
+          "slug": "tra-olong-king-1kg",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 155000,
+          "prices": {
+            "GIÁ LẺ": 155000,
+            "GIÁ 1 TH": 153000,
+            "GIÁ 3 TH": 152000,
+            "GIÁ 5 TH": 151000
+          }
+        },
+        {
+          "id": "tra-den-hong-tra-tra-olong-5-tra-den-lai-hong-tra-loc-phat-1kg",
+          "stt": "5",
+          "name": "Trà đen, lài, hồng trà Lộc phát 1kg",
+          "slug": "tra-den-lai-hong-tra-loc-phat-1kg",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 155000,
+          "prices": {
+            "GIÁ LẺ": 155000,
+            "GIÁ 1 TH": 153000,
+            "GIÁ 3 TH": 152000,
+            "GIÁ 5 TH": 150000
+          }
+        },
+        {
+          "id": "tra-den-hong-tra-tra-olong-6-olong-loc-phat-1kg",
+          "stt": "6",
+          "name": "Olong lộc phát 1kg",
+          "slug": "olong-loc-phat-1kg",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 320000,
+          "prices": {
+            "GIÁ LẺ": 320000,
+            "GIÁ 1 TH": 310000,
+            "GIÁ 3 TH": null,
+            "GIÁ 5 TH": null
+          }
+        },
+        {
+          "id": "tra-den-hong-tra-tra-olong-7-tra-den-so-9-500gr",
+          "stt": "7",
+          "name": "Trà đen số 9 - 500gr",
+          "slug": "tra-den-so-9-500gr",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 70000,
+          "prices": {
+            "GIÁ LẺ": 70000,
+            "GIÁ 1 TH": 68000,
+            "GIÁ 3 TH": 68000,
+            "GIÁ 5 TH": 67000
+          }
+        },
+        {
+          "id": "tra-den-hong-tra-tra-olong-8-tra-den-tc06-1kg",
+          "stt": "8",
+          "name": "Trà đen TC06  1kg",
+          "slug": "tra-den-tc06-1kg",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 130000,
+          "prices": {
+            "GIÁ LẺ": 130000,
+            "GIÁ 1 TH": 125000,
+            "GIÁ 3 TH": 120000,
+            "GIÁ 5 TH": 115000
+          }
+        },
+        {
+          "id": "tra-den-hong-tra-tra-olong-9-tra-lai-hoang-gia-500gr",
+          "stt": "9",
+          "name": "Trà lài Hoàng Gia  500gr",
+          "slug": "tra-lai-hoang-gia-500gr",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 85000,
+          "prices": {
+            "GIÁ LẺ": 85000,
+            "GIÁ 1 TH": 80000,
+            "GIÁ 3 TH": null,
+            "GIÁ 5 TH": null
+          }
+        },
+        {
+          "id": "tra-den-hong-tra-tra-olong-10-tra-den-pha-che-500gr",
+          "stt": "10",
+          "name": "Trà đen Pha Chế  500gr",
+          "slug": "tra-den-pha-che-500gr",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 60000,
+          "prices": {
+            "GIÁ LẺ": 60000,
+            "GIÁ 1 TH": 58000,
+            "GIÁ 3 TH": 55000,
+            "GIÁ 5 TH": 50000
+          }
+        },
+        {
+          "id": "tra-den-hong-tra-tra-olong-11-tra-den-hoang-gia-500gr",
+          "stt": "11",
+          "name": "Trà đen Hoàng Gia 500gr",
+          "slug": "tra-den-hoang-gia-500gr",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 85000,
+          "prices": {
+            "GIÁ LẺ": 85000,
+            "GIÁ 1 TH": 80000,
+            "GIÁ 3 TH": null,
+            "GIÁ 5 TH": null
+          }
+        },
+        {
+          "id": "tra-den-hong-tra-tra-olong-12-tra-den-nguyen-la-novina-500gr",
+          "stt": "12",
+          "name": "Trà đen nguyên lá Novina 500gr",
+          "slug": "tra-den-nguyen-la-novina-500gr",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 86000,
+          "prices": {
+            "GIÁ LẺ": 86000,
+            "GIÁ 1 TH": 84000,
+            "GIÁ 3 TH": 82000,
+            "GIÁ 5 TH": 80000
+          }
+        },
+        {
+          "id": "tra-den-hong-tra-tra-olong-13-tra-den-phuc-long-500gr",
+          "stt": "13",
+          "name": "Trà đen phúc long 500gr",
+          "slug": "tra-den-phuc-long-500gr",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 110000,
+          "prices": {
+            "GIÁ LẺ": 110000,
+            "GIÁ 1 TH": 105000,
+            "GIÁ 3 TH": 101000,
+            "GIÁ 5 TH": 99000
+          }
+        },
+        {
+          "id": "tra-den-hong-tra-tra-olong-14-tra-lai-shablee-500gr",
+          "stt": "14",
+          "name": "Trà lài Shablee 500gr",
+          "slug": "tra-lai-shablee-500gr",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 165000,
+          "prices": {
+            "GIÁ LẺ": 165000,
+            "GIÁ 1 TH": 160000,
+            "GIÁ 3 TH": 155000,
+            "GIÁ 5 TH": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "tra-tui-loc",
+      "title": "TRÀ TÚI LỌC  - ZALO 0839 865 869",
+      "displayTitle": "TRÀ TÚI LỌC",
+      "note": "",
+      "columns": [
+        "STT",
+        "TÊN SP",
+        "GIÁ LẺ",
+        "GIÁ 1 TH",
+        "GIÁ 3 TH",
+        "GIÁ 5 TH"
+      ],
+      "products": [
+        {
+          "id": "tra-tui-loc-1-tra-cozy-tl-dao-dau-vai-hong-tra",
+          "stt": "1",
+          "name": "Trà Cozy TL Đào, Dâu, Vải, Hồng trà…..",
+          "slug": "tra-cozy-tl-dao-dau-vai-hong-tra",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 34000,
+          "prices": {
+            "GIÁ LẺ": 34000,
+            "GIÁ 1 TH": 33000,
+            "GIÁ 3 TH": null,
+            "GIÁ 5 TH": null
+          }
+        },
+        {
+          "id": "tra-tui-loc-2-cozy-hoa-tan-dao",
+          "stt": "2",
+          "name": "Cozy Hòa Tan Đào…",
+          "slug": "cozy-hoa-tan-dao",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 32000,
+          "prices": {
+            "GIÁ LẺ": 32000,
+            "GIÁ 1 TH": 30000,
+            "GIÁ 3 TH": null,
+            "GIÁ 5 TH": null
+          }
+        },
+        {
+          "id": "tra-tui-loc-3-cozy-hoa-tan-gung",
+          "stt": "3",
+          "name": "Cozy Hòa Tan Gừng",
+          "slug": "cozy-hoa-tan-gung",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 44000,
+          "prices": {
+            "GIÁ LẺ": 44000,
+            "GIÁ 1 TH": 42000,
+            "GIÁ 3 TH": null,
+            "GIÁ 5 TH": null
+          }
+        },
+        {
+          "id": "tra-tui-loc-4-luc-tra-tnb-300gr",
+          "stt": "4",
+          "name": "Lục trà TNB 300gr",
+          "slug": "luc-tra-tnb-300gr",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 30000,
+          "prices": {
+            "GIÁ LẺ": 30000,
+            "GIÁ 1 TH": 29000,
+            "GIÁ 3 TH": 28000,
+            "GIÁ 5 TH": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "tra-thai-xanh-va-thai-do",
+      "title": "TRÀ THÁI XANH VÀ THÁI ĐỎ - ZALO 0839 865 869",
+      "displayTitle": "TRÀ THÁI XANH VÀ THÁI ĐỎ",
+      "note": "",
+      "columns": [
+        "STT",
+        "TÊN SP",
+        "GIÁ LẺ",
+        "GIÁ 1 TH",
+        "GIÁ 3 TH",
+        "GIÁ 5 TH"
+      ],
+      "products": [
+        {
+          "id": "tra-thai-xanh-va-thai-do-1-tra-thai-xanh-200gr",
+          "stt": "1",
+          "name": "Trà thái xanh 200gr",
+          "slug": "tra-thai-xanh-200gr",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 68000,
+          "prices": {
+            "GIÁ LẺ": 68000,
+            "GIÁ 1 TH": null,
+            "GIÁ 3 TH": 68000,
+            "GIÁ 5 TH": 67000
+          }
+        },
+        {
+          "id": "tra-thai-xanh-va-thai-do-2-tra-thai-do-400gr",
+          "stt": "2",
+          "name": "Trà thái đỏ 400gr",
+          "slug": "tra-thai-do-400gr",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 68000,
+          "prices": {
+            "GIÁ LẺ": 68000,
+            "GIÁ 1 TH": null,
+            "GIÁ 3 TH": 68000,
+            "GIÁ 5 TH": 67000
+          }
+        }
+      ]
+    },
+    {
+      "id": "mut-chunky",
+      "title": "MỨT CHUNKY - ZALO 0839 865 869",
+      "displayTitle": "MỨT CHUNKY",
+      "note": "",
+      "columns": [
+        "STT",
+        "TÊN SP",
+        "GIÁ LẺ",
+        "GIÁ 1 TH",
+        "GIÁ 3 TH",
+        "GIÁ 5 TH"
+      ],
+      "products": [
+        {
+          "id": "mut-chunky-1-chunky-khoai-lan-tim",
+          "stt": "1",
+          "name": "Chunky Khoai lan tím",
+          "slug": "chunky-khoai-lan-tim",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 140400,
+          "prices": {
+            "GIÁ LẺ": 140400,
+            "GIÁ 1 TH": null,
+            "GIÁ 3 TH": null,
+            "GIÁ 5 TH": null
+          }
+        },
+        {
+          "id": "mut-chunky-2-chunky-dua-la-dua",
+          "stt": "2",
+          "name": "Chunky Dừa lá dứa",
+          "slug": "chunky-dua-la-dua",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 151200,
+          "prices": {
+            "GIÁ LẺ": 151200,
+            "GIÁ 1 TH": null,
+            "GIÁ 3 TH": null,
+            "GIÁ 5 TH": null
+          }
+        },
+        {
+          "id": "mut-chunky-3-chunky-me-hat-dac",
+          "stt": "3",
+          "name": "Chunky Me - Hạt đác",
+          "slug": "chunky-me-hat-dac",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 158800,
+          "prices": {
+            "GIÁ LẺ": 158800,
+            "GIÁ 1 TH": null,
+            "GIÁ 3 TH": null,
+            "GIÁ 5 TH": null
+          }
+        },
+        {
+          "id": "mut-chunky-4-chunky-le-tao-que-man",
+          "stt": "4",
+          "name": "Chunky Lê - Táo quế, Mận",
+          "slug": "chunky-le-tao-que-man",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 162000,
+          "prices": {
+            "GIÁ LẺ": 162000,
+            "GIÁ 1 TH": null,
+            "GIÁ 3 TH": null,
+            "GIÁ 5 TH": null
+          }
+        },
+        {
+          "id": "mut-chunky-5-chunky-oi-hong-xoai",
+          "stt": "5",
+          "name": "Chunky Ổi hồng, Xoài",
+          "slug": "chunky-oi-hong-xoai",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 168480,
+          "prices": {
+            "GIÁ LẺ": 168480,
+            "GIÁ 1 TH": null,
+            "GIÁ 3 TH": null,
+            "GIÁ 5 TH": null
+          }
+        },
+        {
+          "id": "mut-chunky-6-chunky-dao",
+          "stt": "6",
+          "name": "Chunky Đào",
+          "slug": "chunky-dao",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 169560,
+          "prices": {
+            "GIÁ LẺ": 169560,
+            "GIÁ 1 TH": null,
+            "GIÁ 3 TH": null,
+            "GIÁ 5 TH": null
+          }
+        },
+        {
+          "id": "mut-chunky-7-chunky-mo-sori-hat-chia-vai-nha-dam",
+          "stt": "7",
+          "name": "Chunky Mơ sơri hạt chia, Vải nha đam",
+          "slug": "chunky-mo-sori-hat-chia-vai-nha-dam",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 171720,
+          "prices": {
+            "GIÁ LẺ": 171720,
+            "GIÁ 1 TH": null,
+            "GIÁ 3 TH": null,
+            "GIÁ 5 TH": null
+          }
+        },
+        {
+          "id": "mut-chunky-8-chunky-tac-muoi-thom",
+          "stt": "8",
+          "name": "Chunky Tắc muối, Thơm",
+          "slug": "chunky-tac-muoi-thom",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 174960,
+          "prices": {
+            "GIÁ LẺ": 174960,
+            "GIÁ 1 TH": null,
+            "GIÁ 3 TH": null,
+            "GIÁ 5 TH": null
+          }
+        },
+        {
+          "id": "mut-chunky-9-chunky-dau",
+          "stt": "9",
+          "name": "Chunky Dâu",
+          "slug": "chunky-dau",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 178200,
+          "prices": {
+            "GIÁ LẺ": 178200,
+            "GIÁ 1 TH": null,
+            "GIÁ 3 TH": null,
+            "GIÁ 5 TH": null
+          }
+        },
+        {
+          "id": "mut-chunky-10-chunky-buoi-do-yuzu-nho-chuoi-ngoc-phuc-bon-tu-quyt-hoa-nhai",
+          "stt": "10",
+          "name": "Chunky Bưởi đỏ yuzu, nho chuỗi ngọc, Phúc bồn tử, Quýt hoa nhài",
+          "slug": "chunky-buoi-do-yuzu-nho-chuoi-ngoc-phuc-bon-tu-quyt-hoa-nhai",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 182520,
+          "prices": {
+            "GIÁ LẺ": 182520,
+            "GIÁ 1 TH": null,
+            "GIÁ 3 TH": null,
+            "GIÁ 5 TH": null
+          }
+        },
+        {
+          "id": "mut-chunky-11-chunky-luu-nha-dam",
+          "stt": "11",
+          "name": "Chunky Lựu nha đam",
+          "slug": "chunky-luu-nha-dam",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 187920,
+          "prices": {
+            "GIÁ LẺ": 187920,
+            "GIÁ 1 TH": null,
+            "GIÁ 3 TH": null,
+            "GIÁ 5 TH": null
+          }
+        },
+        {
+          "id": "mut-chunky-12-chunky-dua-luoi-dao-le-hoa-cuc",
+          "stt": "12",
+          "name": "Chunky Dưa lưới đào, Lê hoa cúc",
+          "slug": "chunky-dua-luoi-dao-le-hoa-cuc",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 190080,
+          "prices": {
+            "GIÁ LẺ": 190080,
+            "GIÁ 1 TH": null,
+            "GIÁ 3 TH": null,
+            "GIÁ 5 TH": null
+          }
+        },
+        {
+          "id": "mut-chunky-13-chunky-kiwi-vai-hoa-hong",
+          "stt": "13",
+          "name": "Chunky Kiwi, Vải hoa hồng",
+          "slug": "chunky-kiwi-vai-hoa-hong",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 191160,
+          "prices": {
+            "GIÁ LẺ": 191160,
+            "GIÁ 1 TH": null,
+            "GIÁ 3 TH": null,
+            "GIÁ 5 TH": null
+          }
+        },
+        {
+          "id": "mut-chunky-14-chunky-trai-mong-astiso",
+          "stt": "14",
+          "name": "Chunky Trái mọng astiso",
+          "slug": "chunky-trai-mong-astiso",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 198720,
+          "prices": {
+            "GIÁ LẺ": 198720,
+            "GIÁ 1 TH": null,
+            "GIÁ 3 TH": null,
+            "GIÁ 5 TH": null
+          }
+        },
+        {
+          "id": "mut-chunky-15-chunky-anh-dao",
+          "stt": "15",
+          "name": "Chunky Anh đào",
+          "slug": "chunky-anh-dao",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 200880,
+          "prices": {
+            "GIÁ LẺ": 200880,
+            "GIÁ 1 TH": null,
+            "GIÁ 3 TH": null,
+            "GIÁ 5 TH": null
+          }
+        },
+        {
+          "id": "mut-chunky-16-chunky-viet-quat",
+          "stt": "16",
+          "name": "Chunky Việt quất",
+          "slug": "chunky-viet-quat",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 223560,
+          "prices": {
+            "GIÁ LẺ": 223560,
+            "GIÁ 1 TH": null,
+            "GIÁ 3 TH": null,
+            "GIÁ 5 TH": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "wonderful-cac-loai",
+      "title": "WONDERFUL CÁC LOẠI",
+      "displayTitle": "WONDERFUL CÁC LOẠI",
+      "note": "",
+      "columns": [
+        "STT",
+        "TÊN SP",
+        "GIÁ LẺ",
+        "GIÁ 1 TH",
+        "GIÁ 3 TH",
+        "GIÁ 5 TH"
+      ],
+      "products": [
+        {
+          "id": "wonderful-cac-loai-1-dau-do-nep-cam-yen-mach",
+          "stt": "1",
+          "name": "Đậu đỏ, Nếp cẩm, Yến mạch",
+          "slug": "dau-do-nep-cam-yen-mach",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 65000,
+          "prices": {
+            "GIÁ LẺ": 65000,
+            "GIÁ 1 TH": 60450,
+            "GIÁ 3 TH": null,
+            "GIÁ 5 TH": 58500
+          }
+        },
+        {
+          "id": "wonderful-cac-loai-2-hat-sen-tep-buoi-do-xot-dua-thai-cot-chanh-day-nguyen-hat",
+          "stt": "2",
+          "name": "Hạt sen, Tép bưởi đỏ, Xốt dừa thái, Cốt chanh dây nguyên hạt,",
+          "slug": "hat-sen-tep-buoi-do-xot-dua-thai-cot-chanh-day-nguyen-hat",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 100000,
+          "prices": {
+            "GIÁ LẺ": 100000,
+            "GIÁ 1 TH": 93000,
+            "GIÁ 3 TH": null,
+            "GIÁ 5 TH": 90000
+          }
+        },
+        {
+          "id": "wonderful-cac-loai-3-thach-aiyu-suong-sao",
+          "stt": "3",
+          "name": "Thạch aiyu, Sương sáo",
+          "slug": "thach-aiyu-suong-sao",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 40000,
+          "prices": {
+            "GIÁ LẺ": 40000,
+            "GIÁ 1 TH": 37200,
+            "GIÁ 3 TH": null,
+            "GIÁ 5 TH": 36000
+          }
+        },
+        {
+          "id": "wonderful-cac-loai-4-che-khoai-mon-ngan-nhi-hoa-astiso-vai-ngan-nuoc-duong",
+          "stt": "4",
+          "name": "Chè khoai môn, Ngân nhĩ, Hoa astiso, Vải ngân nước đường",
+          "slug": "che-khoai-mon-ngan-nhi-hoa-astiso-vai-ngan-nuoc-duong",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 80000,
+          "prices": {
+            "GIÁ LẺ": 80000,
+            "GIÁ 1 TH": 74400,
+            "GIÁ 3 TH": null,
+            "GIÁ 5 TH": 72000
+          }
+        },
+        {
+          "id": "wonderful-cac-loai-5-thanh-long-ruot-do-xoai-thai-mieng",
+          "stt": "5",
+          "name": "Thanh long ruột đỏ, Xoài thái miếng",
+          "slug": "thanh-long-ruot-do-xoai-thai-mieng",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 70000,
+          "prices": {
+            "GIÁ LẺ": 70000,
+            "GIÁ 1 TH": 65100,
+            "GIÁ 3 TH": null,
+            "GIÁ 5 TH": 63000
+          }
+        },
+        {
+          "id": "wonderful-cac-loai-6-dau-tay-thai-mieng-xot-viet-quat-nuoc-cot-suong-sao",
+          "stt": "6",
+          "name": "Dâu tây thái miếng, Xốt việt quất, Nước cốt sương sáo",
+          "slug": "dau-tay-thai-mieng-xot-viet-quat-nuoc-cot-suong-sao",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 120000,
+          "prices": {
+            "GIÁ LẺ": 120000,
+            "GIÁ 1 TH": 111600,
+            "GIÁ 3 TH": null,
+            "GIÁ 5 TH": 108000
+          }
+        },
+        {
+          "id": "wonderful-cac-loai-7-hong-tra-24-tui-500gr",
+          "stt": "7",
+          "name": "Hồng trà  (24 túi 500gr)",
+          "slug": "hong-tra-24-tui-500gr",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 90000,
+          "prices": {
+            "GIÁ LẺ": 90000,
+            "GIÁ 1 TH": 83700,
+            "GIÁ 3 TH": null,
+            "GIÁ 5 TH": 81000
+          }
+        },
+        {
+          "id": "wonderful-cac-loai-8-tra-hoa-nhai-24-tui-500gr",
+          "stt": "8",
+          "name": "Trà hoa nhài (24 túi 500gr)",
+          "slug": "tra-hoa-nhai-24-tui-500gr",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 110000,
+          "prices": {
+            "GIÁ LẺ": 110000,
+            "GIÁ 1 TH": 102300,
+            "GIÁ 3 TH": null,
+            "GIÁ 5 TH": 99000
+          }
+        },
+        {
+          "id": "wonderful-cac-loai-9-cot-bi-dao-30-tui-600gr",
+          "stt": "9",
+          "name": "Cốt bí đao (30 túi 600gr)",
+          "slug": "cot-bi-dao-30-tui-600gr",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 45000,
+          "prices": {
+            "GIÁ LẺ": 45000,
+            "GIÁ 1 TH": 41850,
+            "GIÁ 3 TH": null,
+            "GIÁ 5 TH": 40500
+          }
+        },
+        {
+          "id": "wonderful-cac-loai-10-puree-dau-tay-viet-quat-xoai-vai-chanh-day-dao-6-chai-1-3kg",
+          "stt": "10",
+          "name": "Puree dâu  tây, Việt quất, Xoài, Vải, Chanh dây, Đào ( 6 chai 1.3kg)",
+          "slug": "puree-dau-tay-viet-quat-xoai-vai-chanh-day-dao-6-chai-1-3kg",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 160000,
+          "prices": {
+            "GIÁ LẺ": 160000,
+            "GIÁ 1 TH": 148800,
+            "GIÁ 3 TH": null,
+            "GIÁ 5 TH": 144000
+          }
+        }
+      ]
+    },
+    {
+      "id": "bot-mui-va-pudding-cac-loai",
+      "title": "BỘT MÙI VÀ PUDDING CÁC LOẠI - ZALO 0839 865 869",
+      "displayTitle": "BỘT MÙI VÀ PUDDING CÁC LOẠI",
+      "note": "",
+      "columns": [
+        "STT",
+        "TÊN SP",
+        "GIÁ LẺ",
+        "GIÁ 1 TH",
+        "GIÁ 3 TH",
+        "GIÁ 5 TH"
+      ],
+      "products": [
+        {
+          "id": "bot-mui-va-pudding-cac-loai-1-bot-khoai-mon-va-chocola-king",
+          "stt": "1",
+          "name": "Bột khoai môn và chocola King",
+          "slug": "bot-khoai-mon-va-chocola-king",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 152000,
+          "prices": {
+            "GIÁ LẺ": 152000,
+            "GIÁ 1 TH": 150000,
+            "GIÁ 3 TH": 147000,
+            "GIÁ 5 TH": 145000
+          }
+        },
+        {
+          "id": "bot-mui-va-pudding-cac-loai-2-bot-khoai-mon-va-chocola-wonderful",
+          "stt": "2",
+          "name": "Bột khoai môn và chocola Wonderful",
+          "slug": "bot-khoai-mon-va-chocola-wonderful",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 160000,
+          "prices": {
+            "GIÁ LẺ": 160000,
+            "GIÁ 1 TH": 148800,
+            "GIÁ 3 TH": null,
+            "GIÁ 5 TH": 144000
+          }
+        },
+        {
+          "id": "bot-mui-va-pudding-cac-loai-3-bot-matcha-2in1-wonderful",
+          "stt": "3",
+          "name": "Bột matcha 2in1 Wonderful",
+          "slug": "bot-matcha-2in1-wonderful",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 160000,
+          "prices": {
+            "GIÁ LẺ": 160000,
+            "GIÁ 1 TH": 148800,
+            "GIÁ 3 TH": null,
+            "GIÁ 5 TH": 144000
+          }
+        },
+        {
+          "id": "bot-mui-va-pudding-cac-loai-4-mualin-khoai",
+          "stt": "4",
+          "name": "Mualin khoai",
+          "slug": "mualin-khoai",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 190000,
+          "prices": {
+            "GIÁ LẺ": 190000,
+            "GIÁ 1 TH": 188000,
+            "GIÁ 3 TH": 185000,
+            "GIÁ 5 TH": 184000
+          }
+        },
+        {
+          "id": "bot-mui-va-pudding-cac-loai-5-maulin-trung",
+          "stt": "5",
+          "name": "Maulin trứng",
+          "slug": "maulin-trung",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 210000,
+          "prices": {
+            "GIÁ LẺ": 210000,
+            "GIÁ 1 TH": 205000,
+            "GIÁ 3 TH": 200000,
+            "GIÁ 5 TH": 198000
+          }
+        },
+        {
+          "id": "bot-mui-va-pudding-cac-loai-6-mualin-khoai",
+          "stt": "6",
+          "name": "Mualin khoai",
+          "slug": "mualin-khoai",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 202000,
+          "prices": {
+            "GIÁ LẺ": 202000,
+            "GIÁ 1 TH": 198000,
+            "GIÁ 3 TH": 195000,
+            "GIÁ 5 TH": 193000
+          }
+        },
+        {
+          "id": "bot-mui-va-pudding-cac-loai-7-maulin-dua-luoi-va-dau",
+          "stt": "7",
+          "name": "Maulin Dưa Lưới và Dâu",
+          "slug": "maulin-dua-luoi-va-dau",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 195000,
+          "prices": {
+            "GIÁ LẺ": 195000,
+            "GIÁ 1 TH": 192000,
+            "GIÁ 3 TH": 190000,
+            "GIÁ 5 TH": 188000
+          }
+        },
+        {
+          "id": "bot-mui-va-pudding-cac-loai-8-douxian-trung-khoai-mon-va-dua-luoi",
+          "stt": "8",
+          "name": "Douxian Trứng, Khoai Môn và Dưa Lưới",
+          "slug": "douxian-trung-khoai-mon-va-dua-luoi",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 165000,
+          "prices": {
+            "GIÁ LẺ": 165000,
+            "GIÁ 1 TH": 162000,
+            "GIÁ 3 TH": 160000,
+            "GIÁ 5 TH": 155000
+          }
+        },
+        {
+          "id": "bot-mui-va-pudding-cac-loai-9-mira-trung",
+          "stt": "9",
+          "name": "Mira trứng",
+          "slug": "mira-trung",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 205000,
+          "prices": {
+            "GIÁ LẺ": 205000,
+            "GIÁ 1 TH": 198000,
+            "GIÁ 3 TH": 190000,
+            "GIÁ 5 TH": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "mut-boduo",
+      "title": "MỨT BODUO - ZALO 0839 865 869",
+      "displayTitle": "MỨT BODUO",
+      "note": "",
+      "columns": [
+        "STT",
+        "TÊN SP",
+        "GIÁ LẺ",
+        "GIÁ 1 TH",
+        "GIÁ 3 TH",
+        "GIÁ 5 TH"
+      ],
+      "products": [
+        {
+          "id": "mut-boduo-1-oi-vai-va-thom",
+          "stt": "1",
+          "name": "Ổi, Vải và Thơm",
+          "slug": "oi-vai-va-thom",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 140000,
+          "prices": {
+            "GIÁ LẺ": 140000,
+            "GIÁ 1 TH": 135000,
+            "GIÁ 3 TH": 133000,
+            "GIÁ 5 TH": 132000
+          }
+        },
+        {
+          "id": "mut-boduo-2-xoai-viet-quat-1kg-long-nhan-tao-do-chanh-day",
+          "stt": "2",
+          "name": "Xoài, Việt quất 1kg, Long nhãn táo đỏ, Chanh dây",
+          "slug": "xoai-viet-quat-1kg-long-nhan-tao-do-chanh-day",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 128000,
+          "prices": {
+            "GIÁ LẺ": 128000,
+            "GIÁ 1 TH": 125000,
+            "GIÁ 3 TH": 123000,
+            "GIÁ 5 TH": 120000
+          }
+        },
+        {
+          "id": "mut-boduo-3-dao-nhai",
+          "stt": "3",
+          "name": "Đào Nhài",
+          "slug": "dao-nhai",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 125000,
+          "prices": {
+            "GIÁ LẺ": 125000,
+            "GIÁ 1 TH": 122000,
+            "GIÁ 3 TH": 120000,
+            "GIÁ 5 TH": 115000
+          }
+        },
+        {
+          "id": "mut-boduo-4-dua-luoi-chuoi-dau-viet-quat-1-3kg-dao-hoa-nhai-hoa-hong-buoi",
+          "stt": "4",
+          "name": "Dưa lưới, Chuối, Dâu, Việt quất 1.3kg, Đào, Hoa nhài, Hoa hồng, Bưởi….",
+          "slug": "dua-luoi-chuoi-dau-viet-quat-1-3kg-dao-hoa-nhai-hoa-hong-buoi",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 125000,
+          "prices": {
+            "GIÁ LẺ": 125000,
+            "GIÁ 1 TH": 120000,
+            "GIÁ 3 TH": 115000,
+            "GIÁ 5 TH": 112000
+          }
+        }
+      ]
+    },
+    {
+      "id": "mut-sensini",
+      "title": "MỨT SENSINI - ZALO 0839 865 869",
+      "displayTitle": "MỨT SENSINI",
+      "note": "",
+      "columns": [
+        "STT",
+        "TÊN SP",
+        "GIÁ LẺ",
+        "GIÁ 1 TH",
+        "GIÁ 3 TH",
+        "GIÁ 5 TH"
+      ],
+      "products": [
+        {
+          "id": "mut-sensini-1-cam",
+          "stt": "1",
+          "name": "Cam",
+          "slug": "cam",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 115000,
+          "prices": {
+            "GIÁ LẺ": 115000,
+            "GIÁ 1 TH": 110000,
+            "GIÁ 3 TH": 105000,
+            "GIÁ 5 TH": 100000
+          }
+        },
+        {
+          "id": "mut-sensini-2-nhiet-doi-xoai",
+          "stt": "2",
+          "name": "Nhiệt đới, xoài",
+          "slug": "nhiet-doi-xoai",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 125000,
+          "prices": {
+            "GIÁ LẺ": 125000,
+            "GIÁ 1 TH": 120000,
+            "GIÁ 3 TH": 117000,
+            "GIÁ 5 TH": 110000
+          }
+        }
+      ]
+    },
+    {
+      "id": "mut-hekang",
+      "title": "MỨT HEKANG - ZALO 0839 865 869",
+      "displayTitle": "MỨT HEKANG",
+      "note": "",
+      "columns": [
+        "STT",
+        "TÊN SP",
+        "GIÁ LẺ",
+        "GIÁ 1 TH",
+        "GIÁ 3 TH",
+        "GIÁ 5 TH"
+      ],
+      "products": [
+        {
+          "id": "mut-hekang-1-dua",
+          "stt": "1",
+          "name": "Dứa",
+          "slug": "dua",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 125000,
+          "prices": {
+            "GIÁ LẺ": 125000,
+            "GIÁ 1 TH": 120000,
+            "GIÁ 3 TH": 115000,
+            "GIÁ 5 TH": 110000
+          }
+        },
+        {
+          "id": "mut-hekang-2-xoai",
+          "stt": "2",
+          "name": "Xoài",
+          "slug": "xoai",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 120000,
+          "prices": {
+            "GIÁ LẺ": 120000,
+            "GIÁ 1 TH": 115000,
+            "GIÁ 3 TH": 110000,
+            "GIÁ 5 TH": 105000
+          }
+        }
+      ]
+    },
+    {
+      "id": "mut-berrino",
+      "title": "MỨT BERRINO  - ZALO 0839 865 869",
+      "displayTitle": "MỨT BERRINO",
+      "note": "",
+      "columns": [
+        "STT",
+        "TÊN SP",
+        "GIÁ LẺ",
+        "GIÁ 1 TH",
+        "GIÁ 3 TH",
+        "GIÁ 5 TH"
+      ],
+      "products": [
+        {
+          "id": "mut-berrino-1-dau",
+          "stt": "1",
+          "name": "Dâu",
+          "slug": "dau",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 86000,
+          "prices": {
+            "GIÁ LẺ": 86000,
+            "GIÁ 1 TH": 81700,
+            "GIÁ 3 TH": 79980,
+            "GIÁ 5 TH": 79120
+          }
+        },
+        {
+          "id": "mut-berrino-2-dao-chanh-day-xoai-xoai-dua",
+          "stt": "2",
+          "name": "Đào, Chanh dây, Xoài, Xoài dứa",
+          "slug": "dao-chanh-day-xoai-xoai-dua",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 90000,
+          "prices": {
+            "GIÁ LẺ": 90000,
+            "GIÁ 1 TH": 85500,
+            "GIÁ 3 TH": 83700,
+            "GIÁ 5 TH": 82800
+          }
+        },
+        {
+          "id": "mut-berrino-3-vai-oi-nho-den",
+          "stt": "3",
+          "name": "Vải, Ổi, Nho đen",
+          "slug": "vai-oi-nho-den",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 109000,
+          "prices": {
+            "GIÁ LẺ": 109000,
+            "GIÁ 1 TH": 103550,
+            "GIÁ 3 TH": 101370,
+            "GIÁ 5 TH": 100280
+          }
+        },
+        {
+          "id": "mut-berrino-4-viet-quat",
+          "stt": "4",
+          "name": "Việt quất",
+          "slug": "viet-quat",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 120000,
+          "prices": {
+            "GIÁ LẺ": 120000,
+            "GIÁ 1 TH": 114000,
+            "GIÁ 3 TH": 111600,
+            "GIÁ 5 TH": 110400
+          }
+        },
+        {
+          "id": "mut-berrino-5-phuc-bon-tu",
+          "stt": "5",
+          "name": "Phúc bồn tử",
+          "slug": "phuc-bon-tu",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 110000,
+          "prices": {
+            "GIÁ LẺ": 110000,
+            "GIÁ 1 TH": 104500,
+            "GIÁ 3 TH": 102300,
+            "GIÁ 5 TH": 101200
+          }
+        },
+        {
+          "id": "mut-berrino-6-dua-luoi",
+          "stt": "6",
+          "name": "Dưa lưới",
+          "slug": "dua-luoi",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 116000,
+          "prices": {
+            "GIÁ LẺ": 116000,
+            "GIÁ 1 TH": 110200,
+            "GIÁ 3 TH": 107880,
+            "GIÁ 5 TH": 106720
+          }
+        },
+        {
+          "id": "mut-berrino-7-cam-nha-dam",
+          "stt": "7",
+          "name": "Cam nha đam",
+          "slug": "cam-nha-dam",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 102000,
+          "prices": {
+            "GIÁ LẺ": 102000,
+            "GIÁ 1 TH": 96900,
+            "GIÁ 3 TH": 94860,
+            "GIÁ 5 TH": 93840
+          }
+        },
+        {
+          "id": "mut-berrino-8-thom",
+          "stt": "8",
+          "name": "Thơm",
+          "slug": "thom",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 96000,
+          "prices": {
+            "GIÁ LẺ": 96000,
+            "GIÁ 1 TH": 91200,
+            "GIÁ 3 TH": 89280,
+            "GIÁ 5 TH": 88320
+          }
+        },
+        {
+          "id": "mut-berrino-9-dau-tam",
+          "stt": "9",
+          "name": "Dâu tầm",
+          "slug": "dau-tam",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 101000,
+          "prices": {
+            "GIÁ LẺ": 101000,
+            "GIÁ 1 TH": 95950,
+            "GIÁ 3 TH": 93930,
+            "GIÁ 5 TH": 92920
+          }
+        },
+        {
+          "id": "mut-berrino-10-mang-cau",
+          "stt": "10",
+          "name": "Mãng cầu",
+          "slug": "mang-cau",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 106000,
+          "prices": {
+            "GIÁ LẺ": 106000,
+            "GIÁ 1 TH": 100700,
+            "GIÁ 3 TH": 98580,
+            "GIÁ 5 TH": 97520
+          }
+        }
+      ]
+    },
+    {
+      "id": "mut-golden-fram",
+      "title": "MỨT GOLDEN FRAM - ZALO 0839 865 869",
+      "displayTitle": "MỨT GOLDEN FRAM",
+      "note": "",
+      "columns": [
+        "STT",
+        "TÊN SP",
+        "GIÁ LẺ",
+        "GIÁ 1 TH",
+        "GIÁ 3 TH",
+        "GIÁ 5 TH"
+      ],
+      "products": [
+        {
+          "id": "mut-golden-fram-1-dau-dao",
+          "stt": "1",
+          "name": "Dâu, Đào",
+          "slug": "dau-dao",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 95000,
+          "prices": {
+            "GIÁ LẺ": 95000,
+            "GIÁ 1 TH": 92000,
+            "GIÁ 3 TH": 90000,
+            "GIÁ 5 TH": 88000
+          }
+        },
+        {
+          "id": "mut-golden-fram-2-xoai-dua-luoi-dau-tam",
+          "stt": "2",
+          "name": "Xoài,  Dưa lưới, Dâu Tầm",
+          "slug": "xoai-dua-luoi-dau-tam",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 102000,
+          "prices": {
+            "GIÁ LẺ": 102000,
+            "GIÁ 1 TH": 98000,
+            "GIÁ 3 TH": 95000,
+            "GIÁ 5 TH": 93000
+          }
+        },
+        {
+          "id": "mut-golden-fram-3-nho-oi-hong-thom-kiwi",
+          "stt": "3",
+          "name": "Nho, Ổi hồng, Thơm, Kiwi",
+          "slug": "nho-oi-hong-thom-kiwi",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 110000,
+          "prices": {
+            "GIÁ LẺ": 110000,
+            "GIÁ 1 TH": 105000,
+            "GIÁ 3 TH": 102000,
+            "GIÁ 5 TH": 99000
+          }
+        },
+        {
+          "id": "mut-golden-fram-4-mang-cau-phuc-bon-tu-vai",
+          "stt": "4",
+          "name": "Mãng cầu, Phúc Bồn Tử, Vải",
+          "slug": "mang-cau-phuc-bon-tu-vai",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 115000,
+          "prices": {
+            "GIÁ LẺ": 115000,
+            "GIÁ 1 TH": 112000,
+            "GIÁ 3 TH": 110000,
+            "GIÁ 5 TH": 105000
+          }
+        },
+        {
+          "id": "mut-golden-fram-5-viet-quat",
+          "stt": "5",
+          "name": "Việt quất",
+          "slug": "viet-quat",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 125000,
+          "prices": {
+            "GIÁ LẺ": 125000,
+            "GIÁ 1 TH": 122000,
+            "GIÁ 3 TH": 120000,
+            "GIÁ 5 TH": 119000
+          }
+        }
+      ]
+    },
+    {
+      "id": "sinh-to-osterberg",
+      "title": "SINH TỐ OSTERBERG - ZALO 0839 865 869",
+      "displayTitle": "SINH TỐ OSTERBERG",
+      "note": "",
+      "columns": [
+        "STT",
+        "TÊN SP",
+        "GIÁ LẺ",
+        "GIÁ 1 TH",
+        "GIÁ 3 TH",
+        "GIÁ 5 TH"
+      ],
+      "products": [
+        {
+          "id": "sinh-to-osterberg-1-viet-quat-vai",
+          "stt": "1",
+          "name": "Việt quất, Vải",
+          "slug": "viet-quat-vai",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 135000,
+          "prices": {
+            "GIÁ LẺ": 135000,
+            "GIÁ 1 TH": 133000,
+            "GIÁ 3 TH": 131000,
+            "GIÁ 5 TH": 130000
+          }
+        },
+        {
+          "id": "sinh-to-osterberg-2-cam-nha-dam",
+          "stt": "2",
+          "name": "Cam nha đam",
+          "slug": "cam-nha-dam",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 120000,
+          "prices": {
+            "GIÁ LẺ": 120000,
+            "GIÁ 1 TH": 118000,
+            "GIÁ 3 TH": 116000,
+            "GIÁ 5 TH": 115000
+          }
+        },
+        {
+          "id": "sinh-to-osterberg-3-dao",
+          "stt": "3",
+          "name": "Đào",
+          "slug": "dao",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 100000,
+          "prices": {
+            "GIÁ LẺ": 100000,
+            "GIÁ 1 TH": 98000,
+            "GIÁ 3 TH": 96000,
+            "GIÁ 5 TH": 95000
+          }
+        },
+        {
+          "id": "sinh-to-osterberg-4-xoai",
+          "stt": "4",
+          "name": "Xoài",
+          "slug": "xoai",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 125000,
+          "prices": {
+            "GIÁ LẺ": 125000,
+            "GIÁ 1 TH": 123000,
+            "GIÁ 3 TH": 120000,
+            "GIÁ 5 TH": 119000
+          }
+        },
+        {
+          "id": "sinh-to-osterberg-5-dau",
+          "stt": "5",
+          "name": "Dâu",
+          "slug": "dau",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 97000,
+          "prices": {
+            "GIÁ LẺ": 97000,
+            "GIÁ 1 TH": 95000,
+            "GIÁ 3 TH": 94000,
+            "GIÁ 5 TH": 93000
+          }
+        },
+        {
+          "id": "sinh-to-osterberg-6-mang-cau",
+          "stt": "6",
+          "name": "Mãng cầu",
+          "slug": "mang-cau",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 125000,
+          "prices": {
+            "GIÁ LẺ": 125000,
+            "GIÁ 1 TH": 120000,
+            "GIÁ 3 TH": 116000,
+            "GIÁ 5 TH": 114000
+          }
+        },
+        {
+          "id": "sinh-to-osterberg-7-chanh-day",
+          "stt": "7",
+          "name": "Chanh dây",
+          "slug": "chanh-day",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 125000,
+          "prices": {
+            "GIÁ LẺ": 125000,
+            "GIÁ 1 TH": 122000,
+            "GIÁ 3 TH": 120000,
+            "GIÁ 5 TH": 117000
+          }
+        }
+      ]
+    },
+    {
+      "id": "vang-sua-mochiato",
+      "title": "VÁNG SỮA MOCHIATO - ZALO 0839 865 869",
+      "displayTitle": "VÁNG SỮA MOCHIATO",
+      "note": "",
+      "columns": [
+        "STT",
+        "TÊN SP",
+        "GIÁ LẺ",
+        "GIÁ 1 TH",
+        "GIÁ 3 TH",
+        "GIÁ 5 TH"
+      ],
+      "products": [
+        {
+          "id": "vang-sua-mochiato-1-vi-muoi-eurodeli-1kg",
+          "stt": "1",
+          "name": "Vị muối Eurodeli 1kg",
+          "slug": "vi-muoi-eurodeli-1kg",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 270000,
+          "prices": {
+            "GIÁ LẺ": 270000,
+            "GIÁ 1 TH": 265000,
+            "GIÁ 3 TH": 260000,
+            "GIÁ 5 TH": null
+          }
+        },
+        {
+          "id": "vang-sua-mochiato-2-vi-pho-mai-eurodeli-1kg",
+          "stt": "2",
+          "name": "Vị phô mai Eurodeli 1kg",
+          "slug": "vi-pho-mai-eurodeli-1kg",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 270000,
+          "prices": {
+            "GIÁ LẺ": 270000,
+            "GIÁ 1 TH": 265000,
+            "GIÁ 3 TH": 260000,
+            "GIÁ 5 TH": null
+          }
+        },
+        {
+          "id": "vang-sua-mochiato-3-nguyen-vi-kievit-500gr",
+          "stt": "3",
+          "name": "Nguyên vị Kievit 500gr",
+          "slug": "nguyen-vi-kievit-500gr",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 110000,
+          "prices": {
+            "GIÁ LẺ": 110000,
+            "GIÁ 1 TH": 105000,
+            "GIÁ 3 TH": 100000,
+            "GIÁ 5 TH": 98000
+          }
+        },
+        {
+          "id": "vang-sua-mochiato-4-vi-pho-mai-luave-500gr",
+          "stt": "4",
+          "name": "Vị phô mai Luave 500gr",
+          "slug": "vi-pho-mai-luave-500gr",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 120000,
+          "prices": {
+            "GIÁ LẺ": 120000,
+            "GIÁ 1 TH": 115000,
+            "GIÁ 3 TH": null,
+            "GIÁ 5 TH": null
+          }
+        },
+        {
+          "id": "vang-sua-mochiato-5-trung-muoi-luave-500gr",
+          "stt": "5",
+          "name": "Trứng muối Luave 500gr",
+          "slug": "trung-muoi-luave-500gr",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 120000,
+          "prices": {
+            "GIÁ LẺ": 120000,
+            "GIÁ 1 TH": 115000,
+            "GIÁ 3 TH": null,
+            "GIÁ 5 TH": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "topping-thach-dua-soi-va-thuy-tinh",
+      "title": "TOPPING - THẠCH DỪA, SỢI VÀ THỦY TINH - ZALO 0839 865 869",
+      "displayTitle": "TOPPING - THẠCH DỪA, SỢI VÀ THỦY TINH",
+      "note": "",
+      "columns": [
+        "STT",
+        "TÊN SP",
+        "GIÁ LẺ",
+        "GIÁ 1 TH",
+        "GIÁ 3 TH",
+        "GIÁ 5 TH"
+      ],
+      "products": [
+        {
+          "id": "topping-thach-dua-soi-va-thuy-tinh-1-soi-dua-dl-3-8kg",
+          "stt": "1",
+          "name": "Sợi dừa ĐL 3.8kg",
+          "slug": "soi-dua-dl-3-8kg",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 280000,
+          "prices": {
+            "GIÁ LẺ": 280000,
+            "GIÁ 1 TH": 275000,
+            "GIÁ 3 TH": 270000,
+            "GIÁ 5 TH": null
+          }
+        },
+        {
+          "id": "topping-thach-dua-soi-va-thuy-tinh-2-thach-dua-eurodeli-dao-vai-dau-nguyen-vi-tao-thom-3-8kg",
+          "stt": "2",
+          "name": "Thạch Dừa Eurodeli: Đào, Vải, Dâu, Nguyên vị, Táo, Thơm… 3.8kg",
+          "slug": "thach-dua-eurodeli-dao-vai-dau-nguyen-vi-tao-thom-3-8kg",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 275000,
+          "prices": {
+            "GIÁ LẺ": 275000,
+            "GIÁ 1 TH": 270000,
+            "GIÁ 3 TH": 270000,
+            "GIÁ 5 TH": null
+          }
+        },
+        {
+          "id": "topping-thach-dua-soi-va-thuy-tinh-3-wonderful-thom-vai",
+          "stt": "3",
+          "name": "Wonderful Thơm, Vải",
+          "slug": "wonderful-thom-vai",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 150000,
+          "prices": {
+            "GIÁ LẺ": 150000,
+            "GIÁ 1 TH": 140000,
+            "GIÁ 3 TH": 132000,
+            "GIÁ 5 TH": 130000
+          }
+        },
+        {
+          "id": "topping-thach-dua-soi-va-thuy-tinh-4-thach-dua-dedu-1-5kg",
+          "stt": "4",
+          "name": "Thạch dừa DEDU 1.5kg",
+          "slug": "thach-dua-dedu-1-5kg",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 65000,
+          "prices": {
+            "GIÁ LẺ": 65000,
+            "GIÁ 1 TH": 60000,
+            "GIÁ 3 TH": 57000,
+            "GIÁ 5 TH": 55000
+          }
+        },
+        {
+          "id": "topping-thach-dua-soi-va-thuy-tinh-5-thach-dua-daka-1-5kg",
+          "stt": "5",
+          "name": "Thạch dừa Daka 1.5kg",
+          "slug": "thach-dua-daka-1-5kg",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 58000,
+          "prices": {
+            "GIÁ LẺ": 58000,
+            "GIÁ 1 TH": 55000,
+            "GIÁ 3 TH": 52000,
+            "GIÁ 5 TH": 50000
+          }
+        },
+        {
+          "id": "topping-thach-dua-soi-va-thuy-tinh-6-thach-dua-non-atl-1-5kg",
+          "stt": "6",
+          "name": "Thạch dừa non ATL 1.5kg",
+          "slug": "thach-dua-non-atl-1-5kg",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 55000,
+          "prices": {
+            "GIÁ LẺ": 55000,
+            "GIÁ 1 TH": 50000,
+            "GIÁ 3 TH": 46000,
+            "GIÁ 5 TH": 45000
+          }
+        },
+        {
+          "id": "topping-thach-dua-soi-va-thuy-tinh-7-thach-dua-dao-atl-1kg",
+          "stt": "7",
+          "name": "Thạch dừa đào ATL 1kg",
+          "slug": "thach-dua-dao-atl-1kg",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 33000,
+          "prices": {
+            "GIÁ LẺ": 33000,
+            "GIÁ 1 TH": 30000,
+            "GIÁ 3 TH": 28000,
+            "GIÁ 5 TH": 27000
+          }
+        },
+        {
+          "id": "topping-thach-dua-soi-va-thuy-tinh-8-chuandai-dua-luoi-dau-dua-luoi-chanh-day-viet-quat-yaua",
+          "stt": "8",
+          "name": "Chuandai Dưa lưới, Dâu, Dưa lưới, Chanh dây, Việt quất, Yaua….",
+          "slug": "chuandai-dua-luoi-dau-dua-luoi-chanh-day-viet-quat-yaua",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 285000,
+          "prices": {
+            "GIÁ LẺ": 285000,
+            "GIÁ 1 TH": 285000,
+            "GIÁ 3 TH": 280000,
+            "GIÁ 5 TH": null
+          }
+        },
+        {
+          "id": "topping-thach-dua-soi-va-thuy-tinh-9-thuy-tinh-hung-chuong-dau-dua-luoi-yaua",
+          "stt": "9",
+          "name": "Thủy tinh Hùng Chương Dâu, Dưa lưới, Yaua…",
+          "slug": "thuy-tinh-hung-chuong-dau-dua-luoi-yaua",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 200000,
+          "prices": {
+            "GIÁ LẺ": 200000,
+            "GIÁ 1 TH": 197000,
+            "GIÁ 3 TH": 195000,
+            "GIÁ 5 TH": null
+          }
+        },
+        {
+          "id": "topping-thach-dua-soi-va-thuy-tinh-10-hat-no-cu-nang-boduo",
+          "stt": "10",
+          "name": "Hạt nổ củ năng Boduo",
+          "slug": "hat-no-cu-nang-boduo",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 95000,
+          "prices": {
+            "GIÁ LẺ": 95000,
+            "GIÁ 1 TH": 90000,
+            "GIÁ 3 TH": 88000,
+            "GIÁ 5 TH": 85000
+          }
+        },
+        {
+          "id": "topping-thach-dua-soi-va-thuy-tinh-11-hat-no-cu-nang-maomao-trang-va-hong",
+          "stt": "11",
+          "name": "Hạt nổ củ năng Maomao trắng và hồng",
+          "slug": "hat-no-cu-nang-maomao-trang-va-hong",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 75000,
+          "prices": {
+            "GIÁ LẺ": 75000,
+            "GIÁ 1 TH": 73000,
+            "GIÁ 3 TH": 70000,
+            "GIÁ 5 TH": 69000
+          }
+        },
+        {
+          "id": "topping-thach-dua-soi-va-thuy-tinh-12-hat-no-cu-nang-kaka-trang-va-hong",
+          "stt": "12",
+          "name": "Hạt nổ củ năng KaKa trắng và hồng",
+          "slug": "hat-no-cu-nang-kaka-trang-va-hong",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 75000,
+          "prices": {
+            "GIÁ LẺ": 75000,
+            "GIÁ 1 TH": 73000,
+            "GIÁ 3 TH": 70000,
+            "GIÁ 5 TH": 69000
+          }
+        },
+        {
+          "id": "topping-thach-dua-soi-va-thuy-tinh-13-thach-socola-hc",
+          "stt": "13",
+          "name": "Thạch Socola HC",
+          "slug": "thach-socola-hc",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 125000,
+          "prices": {
+            "GIÁ LẺ": 125000,
+            "GIÁ 1 TH": 123000,
+            "GIÁ 3 TH": 122000,
+            "GIÁ 5 TH": 120000
+          }
+        },
+        {
+          "id": "topping-thach-dua-soi-va-thuy-tinh-14-thach-hung-chuong-tao-dau-trai-cay-tra-xanh-ca-phe",
+          "stt": "14",
+          "name": "Thạch Hùng Chương: Táo, Dâu, Trái cây, Trà xanh, Cà phê…",
+          "slug": "thach-hung-chuong-tao-dau-trai-cay-tra-xanh-ca-phe",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 106000,
+          "prices": {
+            "GIÁ LẺ": 106000,
+            "GIÁ 1 TH": 105000,
+            "GIÁ 3 TH": 104000,
+            "GIÁ 5 TH": 103000
+          }
+        },
+        {
+          "id": "topping-thach-dua-soi-va-thuy-tinh-15-thach-kim-cuong-nhan-pho-mai-chanh-day-dau",
+          "stt": "15",
+          "name": "Thạch kim cương nhân phô mai, chanh dây, dâu…..",
+          "slug": "thach-kim-cuong-nhan-pho-mai-chanh-day-dau",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 105000,
+          "prices": {
+            "GIÁ LẺ": 105000,
+            "GIÁ 1 TH": 100000,
+            "GIÁ 3 TH": 95000,
+            "GIÁ 5 TH": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "duong-nuoc",
+      "title": "ĐƯỜNG NƯỚC - ZALO 0839 865 869",
+      "displayTitle": "ĐƯỜNG NƯỚC",
+      "note": "",
+      "columns": [
+        "STT",
+        "TÊN SP",
+        "GIÁ LẺ",
+        "GIÁ 1 TH",
+        "GIÁ 3 TH",
+        "GIÁ 5 TH"
+      ],
+      "products": [
+        {
+          "id": "duong-nuoc-1-deassang-hq-25kg",
+          "stt": "1",
+          "name": "Deassang HQ 25kg",
+          "slug": "deassang-hq-25kg",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 520000,
+          "prices": {
+            "GIÁ LẺ": 520000,
+            "GIÁ 1 TH": null,
+            "GIÁ 3 TH": 500000,
+            "GIÁ 5 TH": 490000
+          }
+        },
+        {
+          "id": "duong-nuoc-2-bap-25kg-gl",
+          "stt": "2",
+          "name": "Bắp 25kg GL",
+          "slug": "bap-25kg-gl",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 520000,
+          "prices": {
+            "GIÁ LẺ": 520000,
+            "GIÁ 1 TH": null,
+            "GIÁ 3 TH": 460000,
+            "GIÁ 5 TH": 450000
+          }
+        },
+        {
+          "id": "duong-nuoc-3-duong-mia-6kg-woderful",
+          "stt": "3",
+          "name": "Đường Mía 6kg Woderful",
+          "slug": "duong-mia-6kg-woderful",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 210000,
+          "prices": {
+            "GIÁ LẺ": 210000,
+            "GIÁ 1 TH": null,
+            "GIÁ 3 TH": 200000,
+            "GIÁ 5 TH": 195000
+          }
+        },
+        {
+          "id": "duong-nuoc-4-duong-bap-6kg-gl",
+          "stt": "4",
+          "name": "Đường bắp 6kg GL",
+          "slug": "duong-bap-6kg-gl",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 145000,
+          "prices": {
+            "GIÁ LẺ": 145000,
+            "GIÁ 1 TH": null,
+            "GIÁ 3 TH": 130000,
+            "GIÁ 5 TH": 125000
+          }
+        }
+      ]
+    },
+    {
+      "id": "rau-cau-va-mat-ong",
+      "title": "RAU CÂU VÀ MẬT ONG - ZALO 0839 865 869",
+      "displayTitle": "RAU CÂU VÀ MẬT ONG",
+      "note": "",
+      "columns": [
+        "STT",
+        "TÊN SP",
+        "GIÁ LẺ",
+        "GIÁ 1 TH",
+        "GIÁ 3 TH",
+        "GIÁ 5 TH"
+      ],
+      "products": [
+        {
+          "id": "rau-cau-va-mat-ong-1-ss-thuan-phat",
+          "stt": "1",
+          "name": "SS Thuận Phát",
+          "slug": "ss-thuan-phat",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 15000,
+          "prices": {
+            "GIÁ LẺ": 15000,
+            "GIÁ 1 TH": 145000,
+            "GIÁ 3 TH": 14000,
+            "GIÁ 5 TH": 13500
+          }
+        },
+        {
+          "id": "rau-cau-va-mat-ong-2-rc-soc-vang",
+          "stt": "2",
+          "name": "RC Sóc Vàng",
+          "slug": "rc-soc-vang",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 58000,
+          "prices": {
+            "GIÁ LẺ": 58000,
+            "GIÁ 1 TH": 55000,
+            "GIÁ 3 TH": 5400,
+            "GIÁ 5 TH": 52000
+          }
+        },
+        {
+          "id": "rau-cau-va-mat-ong-3-rc-hiep-long",
+          "stt": "3",
+          "name": "RC Hiệp Long",
+          "slug": "rc-hiep-long",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 66000,
+          "prices": {
+            "GIÁ LẺ": 66000,
+            "GIÁ 1 TH": 64000,
+            "GIÁ 3 TH": 61000,
+            "GIÁ 5 TH": 60000
+          }
+        },
+        {
+          "id": "rau-cau-va-mat-ong-4-rc-hoang-yen",
+          "stt": "4",
+          "name": "RC Hoàng Yến",
+          "slug": "rc-hoang-yen",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 60000,
+          "prices": {
+            "GIÁ LẺ": 60000,
+            "GIÁ 1 TH": 58000,
+            "GIÁ 3 TH": 57000,
+            "GIÁ 5 TH": 56000
+          }
+        },
+        {
+          "id": "rau-cau-va-mat-ong-5-rc-gion-hoang-yen",
+          "stt": "5",
+          "name": "RC Giòn Hoàng Yến",
+          "slug": "rc-gion-hoang-yen",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 110000,
+          "prices": {
+            "GIÁ LẺ": 110000,
+            "GIÁ 1 TH": 105000,
+            "GIÁ 3 TH": 100000,
+            "GIÁ 5 TH": 95000
+          }
+        },
+        {
+          "id": "rau-cau-va-mat-ong-6-mat-ong-eurodeli",
+          "stt": "6",
+          "name": "Mật ong Eurodeli",
+          "slug": "mat-ong-eurodeli",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 210000,
+          "prices": {
+            "GIÁ LẺ": 210000,
+            "GIÁ 1 TH": 208000,
+            "GIÁ 3 TH": 208000,
+            "GIÁ 5 TH": 208000
+          }
+        },
+        {
+          "id": "rau-cau-va-mat-ong-7-mat-ong-heston",
+          "stt": "7",
+          "name": "Mật ong Heston",
+          "slug": "mat-ong-heston",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 205000,
+          "prices": {
+            "GIÁ LẺ": 205000,
+            "GIÁ 1 TH": 200000,
+            "GIÁ 3 TH": 200000,
+            "GIÁ 5 TH": 200000
+          }
+        },
+        {
+          "id": "rau-cau-va-mat-ong-8-mat-ong-hekang",
+          "stt": "8",
+          "name": "Mật ong hekang",
+          "slug": "mat-ong-hekang",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 165000,
+          "prices": {
+            "GIÁ LẺ": 165000,
+            "GIÁ 1 TH": 160000,
+            "GIÁ 3 TH": 155000,
+            "GIÁ 5 TH": 150000
+          }
+        },
+        {
+          "id": "rau-cau-va-mat-ong-9-mat-ong-hoa-ca-phe",
+          "stt": "9",
+          "name": "Mật ong Hoa Cà Phê",
+          "slug": "mat-ong-hoa-ca-phe",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 130000,
+          "prices": {
+            "GIÁ LẺ": 130000,
+            "GIÁ 1 TH": 120000,
+            "GIÁ 3 TH": 110000,
+            "GIÁ 5 TH": 100000
+          }
+        }
+      ]
+    },
+    {
+      "id": "bot-kem-trung-matcha",
+      "title": "BỘT KEM TRỨNG, MATCHA - ZALO 0839 865 869",
+      "displayTitle": "BỘT KEM TRỨNG, MATCHA",
+      "note": "",
+      "columns": [
+        "STT",
+        "TÊN SP",
+        "GIÁ LẺ",
+        "GIÁ 1 TH",
+        "GIÁ 3 TH",
+        "GIÁ 5 TH"
+      ],
+      "products": [
+        {
+          "id": "bot-kem-trung-matcha-1-kem-trung-vang-co-gai",
+          "stt": "1",
+          "name": "Kem trứng vàng Cô Gái",
+          "slug": "kem-trung-vang-co-gai",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 165000,
+          "prices": {
+            "GIÁ LẺ": 165000,
+            "GIÁ 1 TH": 150000,
+            "GIÁ 3 TH": 145000,
+            "GIÁ 5 TH": 143000
+          }
+        },
+        {
+          "id": "bot-kem-trung-matcha-2-kem-trung-trang-co-gai",
+          "stt": "2",
+          "name": "Kem trứng trắng Cô Gái",
+          "slug": "kem-trung-trang-co-gai",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 170000,
+          "prices": {
+            "GIÁ LẺ": 170000,
+            "GIÁ 1 TH": 155000,
+            "GIÁ 3 TH": 150000,
+            "GIÁ 5 TH": 148000
+          }
+        },
+        {
+          "id": "bot-kem-trung-matcha-3-matcha-dai-loan-bb",
+          "stt": "3",
+          "name": "Matcha Đài Loan BB",
+          "slug": "matcha-dai-loan-bb",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 350000,
+          "prices": {
+            "GIÁ LẺ": 350000,
+            "GIÁ 1 TH": null,
+            "GIÁ 3 TH": null,
+            "GIÁ 5 TH": null
+          }
+        },
+        {
+          "id": "bot-kem-trung-matcha-4-matcha-dai-loan",
+          "stt": "4",
+          "name": "Matcha Đài Loan",
+          "slug": "matcha-dai-loan",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 380000,
+          "prices": {
+            "GIÁ LẺ": 380000,
+            "GIÁ 1 TH": 375000,
+            "GIÁ 3 TH": null,
+            "GIÁ 5 TH": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "sot-chocolate-matcha",
+      "title": "SỐT CHOCOLATE, MATCHA - ZALO 0839 865 869",
+      "displayTitle": "SỐT CHOCOLATE, MATCHA",
+      "note": "",
+      "columns": [
+        "STT",
+        "TÊN SP",
+        "GIÁ LẺ",
+        "GIÁ 1 TH",
+        "GIÁ 3 TH",
+        "GIÁ 5 TH"
+      ],
+      "products": [
+        {
+          "id": "sot-chocolate-matcha-1-hershey-chocolate-1-3kg",
+          "stt": "1",
+          "name": "Hershey Chocolate 1.3kg",
+          "slug": "hershey-chocolate-1-3kg",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 152000,
+          "prices": {
+            "GIÁ LẺ": 152000,
+            "GIÁ 1 TH": 150000,
+            "GIÁ 3 TH": 148000,
+            "GIÁ 5 TH": null
+          }
+        },
+        {
+          "id": "sot-chocolate-matcha-2-hershey-caramel",
+          "stt": "2",
+          "name": "Hershey Caramel",
+          "slug": "hershey-caramel",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 90000,
+          "prices": {
+            "GIÁ LẺ": 90000,
+            "GIÁ 1 TH": 88000,
+            "GIÁ 3 TH": 85000,
+            "GIÁ 5 TH": null
+          }
+        },
+        {
+          "id": "sot-chocolate-matcha-3-golden-chocolate-630gr",
+          "stt": "3",
+          "name": "Golden Chocolate 630gr",
+          "slug": "golden-chocolate-630gr",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 62000,
+          "prices": {
+            "GIÁ LẺ": 62000,
+            "GIÁ 1 TH": 60000,
+            "GIÁ 3 TH": 58000,
+            "GIÁ 5 TH": 56000
+          }
+        },
+        {
+          "id": "sot-chocolate-matcha-4-golden-caramel-630gr",
+          "stt": "4",
+          "name": "Golden Caramel 630gr",
+          "slug": "golden-caramel-630gr",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 62000,
+          "prices": {
+            "GIÁ LẺ": 62000,
+            "GIÁ 1 TH": 60000,
+            "GIÁ 3 TH": 58000,
+            "GIÁ 5 TH": 56000
+          }
+        },
+        {
+          "id": "sot-chocolate-matcha-5-golden-matcha-630gr",
+          "stt": "5",
+          "name": "Golden Matcha 630gr",
+          "slug": "golden-matcha-630gr",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 74000,
+          "prices": {
+            "GIÁ LẺ": 74000,
+            "GIÁ 1 TH": 72000,
+            "GIÁ 3 TH": 69000,
+            "GIÁ 5 TH": 66000
+          }
+        }
+      ]
+    },
+    {
+      "id": "sua-tuoi-sua-dac",
+      "title": "SỮA TƯƠI, SỮA ĐẶC - ZALO 0839 865 869",
+      "displayTitle": "SỮA TƯƠI, SỮA ĐẶC",
+      "note": "",
+      "columns": [
+        "STT",
+        "TÊN SP",
+        "GIÁ LẺ",
+        "GIÁ 1 TH",
+        "GIÁ 3 TH",
+        "GIÁ 5 TH"
+      ],
+      "products": [
+        {
+          "id": "sua-tuoi-sua-dac-1-sua-dac-nspn-xanh-la",
+          "stt": "1",
+          "name": "Sữa đặc NSPN Xanh Lá",
+          "slug": "sua-dac-nspn-xanh-la",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 65000,
+          "prices": {
+            "GIÁ LẺ": 65000,
+            "GIÁ 1 TH": 750000,
+            "GIÁ 3 TH": 745000,
+            "GIÁ 5 TH": null
+          }
+        },
+        {
+          "id": "sua-tuoi-sua-dac-2-sua-tai-loc",
+          "stt": "2",
+          "name": "Sữa tài lộc",
+          "slug": "sua-tai-loc",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 50000,
+          "prices": {
+            "GIÁ LẺ": 50000,
+            "GIÁ 1 TH": 48000,
+            "GIÁ 3 TH": 47000,
+            "GIÁ 5 TH": null
+          }
+        },
+        {
+          "id": "sua-tuoi-sua-dac-3-sua-dac-larse-nap-tron",
+          "stt": "3",
+          "name": "Sữa đặc Larse nắp trơn",
+          "slug": "sua-dac-larse-nap-tron",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 43000,
+          "prices": {
+            "GIÁ LẺ": 43000,
+            "GIÁ 1 TH": 40000,
+            "GIÁ 3 TH": 39000,
+            "GIÁ 5 TH": null
+          }
+        },
+        {
+          "id": "sua-tuoi-sua-dac-4-sua-dac-larose-nap-giat",
+          "stt": "4",
+          "name": "Sữa đặc Larose nắp giật",
+          "slug": "sua-dac-larose-nap-giat",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 44000,
+          "prices": {
+            "GIÁ LẺ": 44000,
+            "GIÁ 1 TH": 41000,
+            "GIÁ 3 TH": 40000,
+            "GIÁ 5 TH": null
+          }
+        },
+        {
+          "id": "sua-tuoi-sua-dac-5-sua-yen-mach-oatside",
+          "stt": "5",
+          "name": "Sữa yến mạch Oatside",
+          "slug": "sua-yen-mach-oatside",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 47000,
+          "prices": {
+            "GIÁ LẺ": 47000,
+            "GIÁ 1 TH": 44000,
+            "GIÁ 3 TH": 43000,
+            "GIÁ 5 TH": 40000
+          }
+        },
+        {
+          "id": "sua-tuoi-sua-dac-6-sua-tuoi-moc-chau",
+          "stt": "6",
+          "name": "Sữa tươi Mộc Châu",
+          "slug": "sua-tuoi-moc-chau",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 23000,
+          "prices": {
+            "GIÁ LẺ": 23000,
+            "GIÁ 1 TH": 30000,
+            "GIÁ 3 TH": 29000,
+            "GIÁ 5 TH": 28500
+          }
+        }
+      ]
+    },
+    {
+      "id": "rich-base-ontop",
+      "title": "RICH, BASE, ONTOP - ZALO 0839 865 869",
+      "displayTitle": "RICH, BASE, ONTOP",
+      "note": "",
+      "columns": [
+        "STT",
+        "TÊN SP",
+        "GIÁ LẺ",
+        "GIÁ 1 TH",
+        "GIÁ 3 TH",
+        "GIÁ 5 TH"
+      ],
+      "products": [
+        {
+          "id": "rich-base-ontop-1-rich-ice-hot",
+          "stt": "1",
+          "name": "Rich ice hot",
+          "slug": "rich-ice-hot",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 31000,
+          "prices": {
+            "GIÁ LẺ": 31000,
+            "GIÁ 1 TH": 30000,
+            "GIÁ 3 TH": null,
+            "GIÁ 5 TH": null
+          }
+        },
+        {
+          "id": "rich-base-ontop-2-rich-mau-cu",
+          "stt": "2",
+          "name": "Rich mẫu cũ",
+          "slug": "rich-mau-cu",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 31000,
+          "prices": {
+            "GIÁ LẺ": 31000,
+            "GIÁ 1 TH": 30000,
+            "GIÁ 3 TH": null,
+            "GIÁ 5 TH": null
+          }
+        },
+        {
+          "id": "rich-base-ontop-3-ontop",
+          "stt": "3",
+          "name": "Ontop",
+          "slug": "ontop",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 72000,
+          "prices": {
+            "GIÁ LẺ": 72000,
+            "GIÁ 1 TH": 70000,
+            "GIÁ 3 TH": null,
+            "GIÁ 5 TH": null
+          }
+        },
+        {
+          "id": "rich-base-ontop-4-base-icehot",
+          "stt": "4",
+          "name": "Base icehot",
+          "slug": "base-icehot",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 84000,
+          "prices": {
+            "GIÁ LẺ": 84000,
+            "GIÁ 1 TH": 82000,
+            "GIÁ 3 TH": null,
+            "GIÁ 5 TH": null
+          }
+        },
+        {
+          "id": "rich-base-ontop-5-base-lam-banh",
+          "stt": "5",
+          "name": "Base làm bánh",
+          "slug": "base-lam-banh",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 84000,
+          "prices": {
+            "GIÁ LẺ": 84000,
+            "GIÁ 1 TH": 82000,
+            "GIÁ 3 TH": null,
+            "GIÁ 5 TH": null
+          }
+        },
+        {
+          "id": "rich-base-ontop-6-niaga",
+          "stt": "6",
+          "name": "Niaga",
+          "slug": "niaga",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 96000,
+          "prices": {
+            "GIÁ LẺ": 96000,
+            "GIÁ 1 TH": 94000,
+            "GIÁ 3 TH": null,
+            "GIÁ 5 TH": null
+          }
+        },
+        {
+          "id": "rich-base-ontop-7-kem-beo-tra-sua",
+          "stt": "7",
+          "name": "Kem béo trà sữa",
+          "slug": "kem-beo-tra-sua",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 54000,
+          "prices": {
+            "GIÁ LẺ": 54000,
+            "GIÁ 1 TH": 52000,
+            "GIÁ 3 TH": null,
+            "GIÁ 5 TH": null
+          }
+        },
+        {
+          "id": "rich-base-ontop-8-kem-beo-vi-sua",
+          "stt": "8",
+          "name": "Kem béo vị sữa",
+          "slug": "kem-beo-vi-sua",
+          "image": null,
+          "hidden": false,
+          "priceRetail": 42000,
+          "prices": {
+            "GIÁ LẺ": 42000,
+            "GIÁ 1 TH": 40000,
+            "GIÁ 3 TH": null,
+            "GIÁ 5 TH": null
+          }
+        }
+      ]
+    }
+  ]
+}

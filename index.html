@@ -1,0 +1,2617 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#1e3a5f">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>An Tín Lộc - Bảng Giá & Sale</title>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --primary: #1e3a5f;
+      --primary-light: #2d5a87;
+      --accent: #e85d04;
+      --accent-hover: #d00000;
+      --bg: #f4f6f9;
+      --card-bg: #fff;
+      --text: #1a1a2e;
+      --text-muted: #6b7280;
+      --border: #e5e7eb;
+      --radius: 12px;
+      --shadow: 0 2px 12px rgba(0,0,0,.08);
+      --shadow-lg: 0 8px 30px rgba(0,0,0,.15);
+    }
+
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* ── Header ── */
+    .site-header {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+      color: #fff;
+      padding: 20px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 12px rgba(0,0,0,.2);
+    }
+
+    .header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px 20px;
+    }
+
+    .brand h1 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .brand p {
+      font-size: .82rem;
+      opacity: .85;
+      margin-top: 2px;
+    }
+
+    .header-actions {
+      margin-left: auto;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .search-box {
+      position: relative;
+    }
+
+    .search-box input {
+      width: 240px;
+      padding: 9px 14px 9px 36px;
+      border: none;
+      border-radius: 24px;
+      font-size: .9rem;
+      outline: none;
+      background: rgba(255,255,255,.95);
+      color: var(--text);
+    }
+
+    .search-box svg {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 16px;
+      height: 16px;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 16px;
+      border: none;
+      border-radius: 24px;
+      font-size: .85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background .2s, transform .15s;
+      white-space: nowrap;
+    }
+
+    .btn:active { transform: scale(.97); }
+
+    .btn-outline {
+      background: rgba(255,255,255,.15);
+      color: #fff;
+      border: 1.5px solid rgba(255,255,255,.5);
+    }
+
+    .btn-outline:hover { background: rgba(255,255,255,.25); }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-primary:hover { background: var(--accent-hover); }
+
+    /* ── Toolbar ── */
+    .toolbar {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 16px 16px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .toolbar-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+    }
+
+    .stat-badge {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 6px 14px;
+      font-size: .82rem;
+      color: var(--text-muted);
+    }
+
+    .stat-badge strong { color: var(--primary); }
+
+    .cat-toggle-btn {
+      margin-left: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 20px;
+      background: var(--card-bg);
+      color: var(--primary);
+      font-size: .82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background .2s, border-color .2s;
+      white-space: nowrap;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .cat-toggle-btn:hover {
+      background: #eef2f7;
+      border-color: var(--primary-light);
+    }
+
+    .cat-toggle-btn .toggle-icon {
+      display: inline-block;
+      transition: transform .25s ease;
+      font-size: .7rem;
+    }
+
+    .cat-toggle-btn[aria-expanded="false"] .toggle-icon {
+      transform: rotate(-90deg);
+    }
+
+    .category-panel {
+      width: 100%;
+      overflow: hidden;
+      max-height: 500px;
+      opacity: 1;
+      transition: max-height .3s ease, opacity .25s ease, margin .3s ease;
+    }
+
+    .category-panel.collapsed {
+      max-height: 0;
+      opacity: 0;
+      margin-top: -10px;
+      pointer-events: none;
+    }
+
+    .category-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      flex: 1;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    .cat-chip {
+      padding: 6px 14px;
+      border-radius: 20px;
+      border: 1.5px solid var(--border);
+      background: var(--card-bg);
+      font-size: .8rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all .2s;
+      white-space: nowrap;
+      color: var(--text);
+    }
+
+    .cat-chip:hover, .cat-chip.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    /* ── Upload panel (secondary) ── */
+    .upload-panel {
+      max-width: 1280px;
+      margin: 12px auto 0;
+      padding: 0 16px;
+      display: none;
+    }
+
+    .upload-panel.open { display: block; }
+    body:not(.is-admin) .upload-panel { display: none !important; }
+
+    .upload-zone {
+      background: var(--card-bg);
+      border: 2px dashed #b0c4de;
+      border-radius: var(--radius);
+      padding: 24px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color .2s, background .2s;
+    }
+
+    .upload-zone:hover, .upload-zone.dragover {
+      border-color: var(--primary-light);
+      background: #f8fbff;
+    }
+
+    .upload-zone input { display: none; }
+
+    .upload-zone p { font-size: .85rem; color: var(--text-muted); margin-top: 4px; }
+
+    .error-msg {
+      display: none;
+      background: #fde8e8;
+      border: 1px solid #f5a8a8;
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin-top: 10px;
+      color: #c0392b;
+      font-size: .88rem;
+    }
+
+    .error-msg.visible { display: block; }
+
+    /* ── Catalog ── */
+    .catalog {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 20px 16px 60px;
+    }
+
+    .category-section {
+      margin-bottom: 40px;
+      scroll-margin-top: 80px;
+    }
+
+    .category-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 3px solid var(--primary);
+    }
+
+    .category-header h2 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: .3px;
+    }
+
+    .category-header .count {
+      background: var(--primary);
+      color: #fff;
+      font-size: .75rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 12px;
+    }
+
+    .category-note {
+      font-size: .82rem;
+      color: var(--text-muted);
+      font-style: italic;
+      margin: -8px 0 14px;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 16px;
+    }
+
+    @media (min-width: 600px) {
+      .product-grid { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+    }
+
+    @media (min-width: 900px) {
+      .product-grid { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+    }
+
+    /* ── Product Card ── */
+    .product-card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: transform .2s, box-shadow .2s;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    @media (hover: hover) {
+      .product-card:hover {
+        transform: translateY(-4px);
+        box-shadow: var(--shadow-lg);
+      }
+      .product-card:hover .card-image img { transform: scale(1.05); }
+    }
+
+    .card-image {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1;
+      background: #eef2f7;
+      overflow: hidden;
+    }
+
+    .card-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform .3s;
+    }
+
+    .card-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 2rem;
+      font-weight: 700;
+      color: rgba(255,255,255,.9);
+      text-shadow: 0 1px 3px rgba(0,0,0,.2);
+    }
+
+    .card-placeholder span {
+      font-size: .65rem;
+      font-weight: 500;
+      opacity: .8;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .card-body {
+      padding: 12px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .card-name {
+      font-size: .88rem;
+      font-weight: 600;
+      line-height: 1.35;
+      color: var(--text);
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      flex: 1;
+    }
+
+    .card-price {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .card-price small {
+      font-size: .72rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    /* ── Modal ── */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,.55);
+      z-index: 200;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      backdrop-filter: blur(4px);
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-handle {
+      display: none;
+    }
+
+    .modal {
+      background: var(--card-bg);
+      border-radius: 16px;
+      max-width: 480px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: var(--shadow-lg);
+      animation: modalIn .25s ease;
+    }
+
+    @keyframes modalIn {
+      from { opacity: 0; transform: scale(.92) translateY(10px); }
+      to { opacity: 1; transform: none; }
+    }
+
+    .modal-image {
+      width: 100%;
+      aspect-ratio: 4/3;
+      background: #eef2f7;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .modal-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(0,0,0,.5);
+      color: #fff;
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 10;
+      transition: background .2s;
+    }
+
+    .modal-close:hover { background: rgba(0,0,0,.75); }
+
+    .modal-body { padding: 20px; }
+
+    .modal-category {
+      font-size: .78rem;
+      font-weight: 600;
+      color: var(--primary-light);
+      text-transform: uppercase;
+      letter-spacing: .5px;
+      margin-bottom: 6px;
+    }
+
+    .modal-name {
+      font-size: 1.2rem;
+      font-weight: 700;
+      line-height: 1.35;
+      margin-bottom: 12px;
+    }
+
+    .modal-price-main {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--accent);
+      margin-bottom: 16px;
+    }
+
+    .modal-price-main small {
+      font-size: .85rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .price-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: .88rem;
+      margin-bottom: 16px;
+    }
+
+    .price-table th,
+    .price-table td {
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      text-align: right;
+    }
+
+    .price-table th {
+      background: #eef2f7;
+      text-align: left;
+      font-weight: 600;
+    }
+
+    .price-table tr:first-child td { font-weight: 700; color: var(--accent); }
+
+    .modal-contact {
+      background: #f0f7ff;
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-size: .85rem;
+      color: var(--primary);
+      text-align: center;
+    }
+
+    .modal-contact a {
+      color: var(--accent);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    /* ── Empty / Loading ── */
+    .loading, .empty-state {
+      text-align: center;
+      padding: 80px 20px;
+      color: var(--text-muted);
+    }
+
+    .loading-spinner {
+      width: 40px;
+      height: 40px;
+      border: 3px solid var(--border);
+      border-top-color: var(--primary);
+      border-radius: 50%;
+      animation: spin .8s linear infinite;
+      margin: 0 auto 16px;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .empty-state svg {
+      width: 64px;
+      height: 64px;
+      opacity: .3;
+      margin-bottom: 12px;
+    }
+
+    .no-results {
+      text-align: center;
+      padding: 40px;
+      color: var(--text-muted);
+      display: none;
+    }
+
+    .no-results.visible { display: block; }
+
+    /* ── Table view toggle ── */
+    .table-view { display: none; }
+
+    .table-view.active { display: block; }
+
+    .catalog-view.hidden { display: none; }
+
+    .section-table {
+      margin-bottom: 32px;
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .section-table .section-title {
+      background: #dce6f1;
+      color: #c00000;
+      font-weight: 700;
+      font-size: .95rem;
+      text-align: center;
+      padding: 10px 12px;
+      text-decoration: underline;
+    }
+
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: .85rem;
+    }
+
+    table.data-table th {
+      background: #dce6f1;
+      font-weight: 700;
+      text-align: center;
+      padding: 8px 10px;
+      border: 1px solid #b8c9d9;
+    }
+
+    table.data-table td {
+      padding: 7px 10px;
+      border: 1px solid #d0d0d0;
+      text-align: center;
+    }
+
+    table.data-table td.name { text-align: left; }
+    table.data-table td.price { text-align: right; font-variant-numeric: tabular-nums; }
+    table.data-table tr:nth-child(even) { background: #fafafa; }
+
+    .table-scroll-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .table-scroll-wrap::after {
+      content: '';
+      display: block;
+      height: 1px;
+    }
+
+    .toolbar-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    /* ── Touch & safe area ── */
+    html {
+      -webkit-text-size-adjust: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      padding-bottom: env(safe-area-inset-bottom, 0);
+      overflow-x: hidden;
+    }
+
+    .btn, .cat-chip, .product-card, .admin-login-fab {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    @media (hover: none) {
+      .product-card:active {
+        transform: scale(.98);
+        opacity: .92;
+      }
+    }
+
+    /* ── Tablet & Mobile ── */
+    @media (max-width: 768px) {
+      .site-header {
+        padding: 12px 12px calc(12px + env(safe-area-inset-top, 0));
+      }
+
+      .header-inner {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+      }
+
+      .brand {
+        text-align: center;
+      }
+
+      .brand h1 {
+        font-size: 1.15rem;
+      }
+
+      .brand p {
+        font-size: .75rem;
+        line-height: 1.35;
+      }
+
+      .header-actions {
+        width: 100%;
+        margin-left: 0;
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+
+      body.is-admin .header-actions {
+        grid-template-columns: 1fr repeat(3, auto);
+        align-items: center;
+      }
+
+      .search-box {
+        width: 100%;
+        min-width: 0;
+      }
+
+      .search-box input {
+        width: 100%;
+        font-size: 16px;
+        padding: 11px 14px 11px 38px;
+        min-height: 44px;
+      }
+
+      .header-actions .btn {
+        padding: 10px 14px;
+        font-size: .8rem;
+        min-height: 40px;
+        justify-content: center;
+      }
+
+      .toolbar {
+        padding: 10px 12px 0;
+        gap: 8px;
+      }
+
+      .toolbar-top {
+        gap: 8px;
+      }
+
+      .cat-toggle-btn {
+        padding: 9px 14px;
+        min-height: 38px;
+        font-size: .8rem;
+      }
+
+      .toolbar-stats {
+        width: 100%;
+      }
+
+      .category-nav {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        flex: none;
+        width: 100%;
+        padding: 2px 0 6px;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+        scroll-snap-type: x proximity;
+        -webkit-overflow-scrolling: touch;
+      }
+
+      .category-nav::-webkit-scrollbar { display: none; }
+
+      .cat-chip {
+        scroll-snap-align: start;
+        flex-shrink: 0;
+        padding: 9px 16px;
+        font-size: .82rem;
+        min-height: 38px;
+      }
+
+      .catalog {
+        padding: 14px 10px calc(80px + env(safe-area-inset-bottom, 0));
+      }
+
+      .category-section {
+        margin-bottom: 24px;
+        scroll-margin-top: 130px;
+      }
+
+      .category-header {
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 10px;
+      }
+
+      .category-header h2 {
+        font-size: .92rem;
+        line-height: 1.35;
+        flex: 1;
+        min-width: 0;
+        word-break: break-word;
+      }
+
+      .product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .card-body {
+        padding: 10px 8px;
+      }
+
+      .card-name {
+        font-size: .8rem;
+        -webkit-line-clamp: 2;
+      }
+
+      .card-price {
+        font-size: .92rem;
+        line-height: 1.25;
+      }
+
+      .card-price small {
+        display: block;
+        font-size: .68rem;
+        margin-top: 2px;
+      }
+
+      .card-placeholder {
+        font-size: 1.4rem;
+      }
+
+      .card-placeholder span {
+        font-size: .58rem;
+      }
+
+      /* Modal bottom sheet */
+      .modal-overlay {
+        padding: 0;
+        align-items: flex-end;
+      }
+
+      .modal-handle {
+        display: block;
+        width: 40px;
+        height: 4px;
+        background: #d1d5db;
+        border-radius: 4px;
+        margin: 10px auto 0;
+        flex-shrink: 0;
+      }
+
+      .modal {
+        max-width: 100%;
+        max-height: 92vh;
+        max-height: 92dvh;
+        border-radius: 16px 16px 0 0;
+        animation: modalSlideUp .3s ease;
+        display: flex;
+        flex-direction: column;
+      }
+
+      @keyframes modalSlideUp {
+        from { opacity: 0; transform: translateY(100%); }
+        to { opacity: 1; transform: none; }
+      }
+
+      .login-modal.modal-overlay,
+      .edit-modal.modal-overlay {
+        align-items: center;
+        padding: 16px;
+      }
+
+      .login-modal .modal,
+      .edit-modal .modal {
+        border-radius: 16px;
+        animation: modalIn .25s ease;
+        max-height: 88vh;
+        max-height: 88dvh;
+      }
+
+      .login-modal .modal-handle,
+      .edit-modal .modal-handle {
+        display: none;
+      }
+
+      .modal-body {
+        padding: 16px;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+      }
+
+      .modal-name {
+        font-size: 1.05rem;
+      }
+
+      .modal-price-main {
+        font-size: 1.3rem;
+      }
+
+      .modal-close {
+        width: 44px;
+        height: 44px;
+        top: 8px;
+        right: 8px;
+      }
+
+      .modal-contact {
+        padding: 14px;
+      }
+
+      .modal-contact a {
+        display: inline-block;
+        padding: 4px 0;
+      }
+
+      .price-table {
+        font-size: .82rem;
+      }
+
+      .price-table th,
+      .price-table td {
+        padding: 10px 12px;
+      }
+
+      .section-table .section-title {
+        font-size: .85rem;
+        padding: 8px 10px;
+      }
+
+      table.data-table {
+        font-size: .75rem;
+        min-width: 520px;
+      }
+
+      table.data-table th,
+      table.data-table td {
+        padding: 8px 10px;
+      }
+
+      table.data-table td.name {
+        min-width: 120px;
+        max-width: 160px;
+        word-break: break-word;
+      }
+
+      .admin-bar {
+        position: sticky;
+        top: 0;
+        padding: 8px 10px;
+        padding-left: calc(10px + env(safe-area-inset-left, 0));
+        padding-right: calc(10px + env(safe-area-inset-right, 0));
+      }
+
+      .admin-bar-inner {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+        padding-bottom: 2px;
+        -webkit-overflow-scrolling: touch;
+      }
+
+      .admin-bar-inner::-webkit-scrollbar { display: none; }
+
+      .admin-bar-label {
+        flex-shrink: 0;
+      }
+
+      .admin-bar .btn {
+        flex-shrink: 0;
+        padding: 9px 12px;
+        min-height: 40px;
+      }
+
+      body.is-admin .product-card .card-edit-btn {
+        width: 36px;
+        height: 36px;
+        top: 6px;
+        right: 6px;
+      }
+
+      .admin-login-fab {
+        bottom: calc(16px + env(safe-area-inset-bottom, 0));
+        right: calc(16px + env(safe-area-inset-right, 0));
+        width: 52px;
+        height: 52px;
+      }
+
+      .toast {
+        bottom: calc(20px + env(safe-area-inset-bottom, 0));
+        left: 16px;
+        right: 16px;
+        transform: translateY(80px);
+        max-width: none;
+        font-size: .82rem;
+        padding: 12px 16px;
+      }
+
+      .toast.show {
+        transform: translateY(0);
+      }
+
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      .form-group input[type="text"],
+      .form-group input[type="number"],
+      .form-group input[type="password"],
+      .form-group select {
+        font-size: 16px;
+        padding: 11px 12px;
+        min-height: 44px;
+      }
+
+      .form-actions {
+        flex-direction: column;
+      }
+
+      .form-actions .btn {
+        width: 100%;
+        min-height: 44px;
+      }
+
+      .upload-zone {
+        padding: 20px 14px;
+      }
+
+      .no-results {
+        padding: 32px 16px;
+      }
+    }
+
+    /* ── Small phones ── */
+    @media (max-width: 380px) {
+      .brand h1 {
+        font-size: 1rem;
+      }
+
+      .brand p {
+        font-size: .7rem;
+      }
+
+      body.is-admin .header-actions {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      body.is-admin .header-actions .search-box {
+        grid-column: 1 / -1;
+      }
+
+      .product-grid {
+        gap: 8px;
+      }
+
+      .card-body {
+        padding: 8px 6px;
+      }
+
+      .card-name {
+        font-size: .75rem;
+      }
+
+      .card-price {
+        font-size: .85rem;
+      }
+
+      .stat-badge {
+        font-size: .72rem;
+        padding: 5px 10px;
+      }
+    }
+
+    /* ── Landscape phone ── */
+    @media (max-width: 768px) and (orientation: landscape) {
+      .modal {
+        max-height: 95vh;
+        max-height: 95dvh;
+      }
+
+      .modal-image {
+        aspect-ratio: 16/9;
+        max-height: 32vh;
+      }
+
+      .product-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .header-inner {
+        flex-direction: row;
+        flex-wrap: wrap;
+      }
+
+      .brand {
+        text-align: left;
+        flex: 1;
+      }
+
+      .header-actions {
+        flex: 1;
+        min-width: 200px;
+      }
+    }
+
+    @media print {
+      .site-header, .toolbar, .upload-panel, .modal-overlay, .admin-bar, .admin-login-fab { display: none !important; }
+      .product-card { break-inside: avoid; box-shadow: none; border: 1px solid #ddd; }
+    }
+
+    /* ── Admin ── */
+    .admin-only { display: none !important; }
+    body.is-admin .admin-only { display: inline-flex !important; }
+    body.is-admin .admin-only.block { display: block !important; }
+    body.is-admin .admin-only.flex { display: flex !important; }
+    body.is-admin .customer-only { display: none !important; }
+
+    .admin-login-fab {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: none;
+      background: var(--primary);
+      color: #fff;
+      font-size: 1.2rem;
+      cursor: pointer;
+      box-shadow: var(--shadow-lg);
+      z-index: 90;
+      transition: transform .2s;
+    }
+
+    .admin-login-fab:hover { transform: scale(1.08); }
+    body.is-admin .admin-login-fab { display: none; }
+
+    .admin-bar {
+      display: none;
+      background: #1a2332;
+      color: #fff;
+      padding: 10px 16px;
+      position: sticky;
+      top: 72px;
+      z-index: 99;
+      box-shadow: 0 2px 8px rgba(0,0,0,.2);
+    }
+
+    body.is-admin .admin-bar { display: block; }
+
+    .admin-bar-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .admin-bar-label {
+      font-size: .78rem;
+      font-weight: 700;
+      color: #fbbf24;
+      margin-right: 8px;
+      text-transform: uppercase;
+      letter-spacing: .5px;
+    }
+
+    .admin-bar .btn {
+      font-size: .8rem;
+      padding: 6px 14px;
+    }
+
+    .btn-admin {
+      background: rgba(255,255,255,.12);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,.25);
+    }
+
+    .btn-admin:hover { background: rgba(255,255,255,.22); }
+
+    .btn-admin-danger {
+      background: #dc2626;
+      color: #fff;
+    }
+
+    .btn-admin-success {
+      background: #16a34a;
+      color: #fff;
+    }
+
+    .product-card.admin-card { position: relative; }
+
+    .product-card .card-edit-btn {
+      display: none;
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      z-index: 5;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: none;
+      background: var(--accent);
+      color: #fff;
+      font-size: .9rem;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0,0,0,.3);
+    }
+
+    body.is-admin .product-card .card-edit-btn { display: flex; align-items: center; justify-content: center; }
+
+    .product-card.is-hidden {
+      opacity: .45;
+      border: 2px dashed #f59e0b;
+    }
+
+    .product-card.is-hidden::after {
+      content: 'ĐÃ ẨN';
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background: #f59e0b;
+      color: #fff;
+      font-size: .65rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 4px;
+      z-index: 5;
+    }
+
+    .login-modal .modal { max-width: 360px; }
+    .edit-modal .modal { max-width: 520px; }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: .82rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: var(--text);
+    }
+
+    .form-group input[type="text"],
+    .form-group input[type="number"],
+    .form-group input[type="password"],
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-size: .9rem;
+      outline: none;
+      transition: border-color .2s;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus {
+      border-color: var(--primary-light);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .image-upload-area {
+      border: 2px dashed var(--border);
+      border-radius: 8px;
+      padding: 16px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color .2s;
+      position: relative;
+      min-height: 120px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .image-upload-area:hover { border-color: var(--primary-light); }
+
+    .image-upload-area img {
+      max-width: 100%;
+      max-height: 160px;
+      border-radius: 6px;
+      object-fit: contain;
+    }
+
+    .image-upload-area input { display: none; }
+
+    .form-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+    }
+
+    .form-actions .btn { flex: 1; min-width: 100px; justify-content: center; border-radius: 8px; }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: .88rem;
+    }
+
+    .checkbox-row input { width: auto; }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: #1a2332;
+      color: #fff;
+      padding: 12px 24px;
+      border-radius: 24px;
+      font-size: .88rem;
+      z-index: 300;
+      opacity: 0;
+      transition: transform .3s, opacity .3s;
+      pointer-events: none;
+      max-width: 90vw;
+      text-align: center;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    .modal-body .admin-edit-section {
+      border-top: 1px solid var(--border);
+      margin-top: 16px;
+      padding-top: 16px;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <h1 id="companyName">An Tín Lộc</h1>
+        <p id="companyHotline">Nguyên liệu pha chế — Hotline/Zalo: 0839 865 869</p>
+      </div>
+      <div class="header-actions">
+        <div class="search-box">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/>
+          </svg>
+          <input type="search" id="searchInput" placeholder="Tìm sản phẩm...">
+        </div>
+        <button class="btn btn-outline admin-only" id="btnUpload" title="Tải Excel mới">📂 Excel</button>
+        <button class="btn btn-outline admin-only" id="btnViewToggle" title="Chuyển chế độ xem">📋 Bảng giá</button>
+        <button class="btn btn-outline admin-only" id="btnLogout" title="Đăng xuất">🚪 Thoát</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="admin-bar" id="adminBar">
+    <div class="admin-bar-inner">
+      <span class="admin-bar-label">⚙️ Admin</span>
+      <button class="btn btn-admin" id="btnAddProduct">➕ Thêm SP</button>
+      <button class="btn btn-admin" id="btnImportExcel">📂 Import Excel</button>
+      <button class="btn btn-admin" id="btnImportJson">📥 Nhập JSON</button>
+      <button class="btn btn-admin-success" id="btnExportJson">💾 Lưu & Tải JSON</button>
+      <button class="btn btn-admin-danger" id="btnResetData">↩️ Khôi phục gốc</button>
+    </div>
+  </div>
+
+  <div class="upload-panel" id="uploadPanel">
+    <div class="upload-zone" id="uploadZone">
+      <strong>Kéo thả file Excel vào đây</strong>
+      <p>hoặc nhấn để chọn (.xlsx, .xls) — cập nhật danh sách sản phẩm tự động</p>
+      <input type="file" id="fileInput" accept=".xlsx,.xls,.xlsm">
+    </div>
+    <div class="error-msg" id="errorMsg"></div>
+  </div>
+
+  <div class="toolbar" id="toolbar" style="display:none">
+    <div class="toolbar-top">
+      <div class="toolbar-stats">
+        <span class="stat-badge"><strong id="totalProducts">0</strong> sản phẩm</span>
+        <span class="stat-badge"><strong id="totalCategories">0</strong> danh mục</span>
+      </div>
+      <button class="cat-toggle-btn" id="btnCatToggle" type="button" aria-expanded="true" aria-controls="categoryPanel">
+        Danh mục <span class="toggle-icon">▼</span>
+      </button>
+    </div>
+    <div class="category-panel" id="categoryPanel">
+      <div class="category-nav" id="categoryNav"></div>
+    </div>
+  </div>
+
+  <main class="catalog" id="catalog">
+    <div class="loading" id="loadingState">
+      <div class="loading-spinner"></div>
+      <p>Đang tải sản phẩm...</p>
+    </div>
+  </main>
+
+  <div class="no-results" id="noResults">Không tìm thấy sản phẩm phù hợp.</div>
+
+  <!-- Modal -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal" id="modal">
+      <div class="modal-handle" aria-hidden="true"></div>
+      <div class="modal-image" id="modalImageWrap">
+        <button class="modal-close" id="modalClose" aria-label="Đóng">✕</button>
+        <img id="modalImage" src="" alt="">
+      </div>
+      <div class="modal-body">
+        <div class="modal-category" id="modalCategory"></div>
+        <h3 class="modal-name" id="modalName"></h3>
+        <div class="modal-price-main" id="modalPriceMain"></div>
+        <table class="price-table" id="modalPriceTable">
+          <thead><tr><th>Mức giá</th><th>Đơn giá (đ)</th></tr></thead>
+          <tbody id="modalPriceBody"></tbody>
+        </table>
+        <div class="modal-contact">
+          Đặt hàng qua Zalo: <a href="tel:0839865869" id="modalHotline">0839 865 869</a>
+        </div>
+        <div class="admin-edit-section admin-only block" id="modalAdminActions">
+          <button class="btn btn-primary" id="btnEditFromModal" style="width:100%;justify-content:center;border-radius:8px;">✏️ Chỉnh sửa sản phẩm</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Login Modal -->
+  <div class="modal-overlay login-modal" id="loginOverlay">
+    <div class="modal">
+      <div class="modal-handle" aria-hidden="true"></div>
+      <div class="modal-body">
+        <h3 style="margin-bottom:4px;font-size:1.15rem;">Đăng nhập Admin</h3>
+        <p style="font-size:.82rem;color:var(--text-muted);margin-bottom:16px;">Chỉ admin mới có thể chỉnh sửa sản phẩm</p>
+        <div class="form-group">
+          <label for="loginPassword">Mật khẩu</label>
+          <input type="password" id="loginPassword" placeholder="Nhập mật khẩu admin" autocomplete="current-password">
+        </div>
+        <div class="error-msg" id="loginError" style="margin-bottom:12px;"></div>
+        <div class="form-actions">
+          <button class="btn btn-outline" id="loginCancel" style="background:#eee;color:#333;border:none;">Hủy</button>
+          <button class="btn btn-primary" id="loginSubmit">Đăng nhập</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit Product Modal -->
+  <div class="modal-overlay edit-modal" id="editOverlay">
+    <div class="modal">
+      <div class="modal-handle" aria-hidden="true"></div>
+      <div class="modal-body">
+        <h3 style="margin-bottom:16px;font-size:1.15rem;" id="editModalTitle">Chỉnh sửa sản phẩm</h3>
+        <form id="editForm">
+          <div class="form-group" id="editCategoryGroup" style="display:none;">
+            <label for="editCategory">Danh mục</label>
+            <select id="editCategory"></select>
+          </div>
+          <div class="form-group">
+            <label for="editName">Tên sản phẩm</label>
+            <input type="text" id="editName" required>
+          </div>
+          <div class="form-group">
+            <label>Ảnh sản phẩm</label>
+            <div class="image-upload-area" id="imageUploadArea">
+              <span id="imageUploadHint">Nhấn để chọn ảnh</span>
+              <img id="editImagePreview" src="" alt="" style="display:none;">
+              <input type="file" id="editImageInput" accept="image/jpeg,image/png,image/webp">
+            </div>
+            <button type="button" class="btn btn-outline" id="btnRemoveImage" style="margin-top:8px;font-size:.8rem;padding:5px 12px;background:#fee;color:#c0392b;display:none;">🗑️ Xóa ảnh</button>
+          </div>
+          <div class="form-group">
+            <label for="editPriceRetail" id="editPriceRetailLabel">Giá lẻ (đ)</label>
+            <input type="number" id="editPriceRetail" min="0" step="1000">
+          </div>
+          <div class="form-row" id="editPricesExtra"></div>
+          <div class="form-group">
+            <label class="checkbox-row">
+              <input type="checkbox" id="editHidden">
+              Ẩn sản phẩm (khách không thấy)
+            </label>
+          </div>
+          <div class="form-actions">
+            <button type="button" class="btn btn-outline" id="editCancel" style="background:#eee;color:#333;">Hủy</button>
+            <button type="button" class="btn btn-admin-danger" id="editDelete" style="display:none;">Xóa SP</button>
+            <button type="submit" class="btn btn-primary">💾 Lưu</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <button class="admin-login-fab" id="adminLoginFab" title="Đăng nhập Admin">🔒</button>
+  <div class="toast" id="toast"></div>
+  <input type="file" id="jsonImportInput" accept=".json" style="display:none;">
+
+  <script>
+    const DEFAULT_COLUMNS = ['STT', 'TÊN SP', 'GIÁ LẺ', 'GIÁ 1 TH', 'GIÁ 3 TH', 'GIÁ 5 TH'];
+    const SKIP_CATEGORY_PATTERNS = [/^CÔNG TY/i, /^HOTLINE/i, /^KÍNH GỬI/i, /^GIÁ ĐÃ BAO GỒM/i];
+
+    const CATEGORY_COLORS = [
+      ['#1e3a5f','#2d5a87'], ['#7b2d8e','#9b59b6'], ['#c0392b','#e74c3c'],
+      ['#d35400','#e67e22'], ['#27ae60','#2ecc71'], ['#2980b9','#3498db'],
+      ['#8e44ad','#a569bd'], ['#16a085','#1abc9c'], ['#2c3e50','#34495e'],
+      ['#e85d04','#f48c06']
+    ];
+
+    const ADMIN_SESSION_KEY = 'banggia_admin_session';
+    const DRAFT_STORAGE_KEY = 'banggia_catalog_draft';
+    const CAT_COLLAPSED_KEY = 'banggia_cat_collapsed';
+
+    let catalogData = null;
+    let baseCatalogData = null;
+    let adminConfig = { adminPassword: 'admin123' };
+    let currentView = 'grid';
+    let searchQuery = '';
+    let editingProduct = null;
+    let editingSectionId = null;
+    let isNewProduct = false;
+    let pendingImage = undefined;
+    let currentModalProduct = null;
+    let currentModalSection = null;
+    let currentModalSectionIndex = 0;
+
+    const catalog = document.getElementById('catalog');
+    const loadingState = document.getElementById('loadingState');
+    const toolbar = document.getElementById('toolbar');
+    const categoryNav = document.getElementById('categoryNav');
+    const searchInput = document.getElementById('searchInput');
+    const uploadPanel = document.getElementById('uploadPanel');
+    const uploadZone = document.getElementById('uploadZone');
+    const fileInput = document.getElementById('fileInput');
+    const errorMsg = document.getElementById('errorMsg');
+    const noResults = document.getElementById('noResults');
+    const modalOverlay = document.getElementById('modalOverlay');
+    const modalClose = document.getElementById('modalClose');
+
+    // ── Utilities ──
+
+    function normalizeCell(value) {
+      if (value === null || value === undefined) return '';
+      return String(value).trim();
+    }
+
+    function parseNumber(value) {
+      if (typeof value === 'number') return value;
+      const str = normalizeCell(value).replace(/[.,\s]/g, '');
+      const num = parseFloat(str);
+      return isNaN(num) ? null : num;
+    }
+
+    function formatPrice(value) {
+      const num = typeof value === 'number' ? value : parseNumber(value);
+      if (num === null) return 'Liên hệ';
+      return num.toLocaleString('vi-VN') + 'đ';
+    }
+
+    function slugify(text) {
+      return normalizeCell(text).toLowerCase()
+        .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+        .replace(/đ/g, 'd').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+    }
+
+    function cleanCategoryTitle(title) {
+      return normalizeCell(title)
+        .replace(/\s*-\s*ZALO\s+\d[\d\s]+/gi, '')
+        .replace(/\s+/g, ' ').trim();
+    }
+
+    function getCategoryColor(index) {
+      return CATEGORY_COLORS[index % CATEGORY_COLORS.length];
+    }
+
+    function getPriceColumns(section) {
+      const colNames = (section.columns || DEFAULT_COLUMNS).slice(2);
+      if (!section.products.length) return colNames;
+      const priceKeys = Object.keys(section.products[0].prices || {});
+      if (!priceKeys.length) return colNames;
+      const colsMatch = colNames.every(col => col in section.products[0].prices);
+      return colsMatch ? colNames : priceKeys;
+    }
+
+    function getPrimaryPriceLabel(section) {
+      return getPriceColumns(section)[0] || 'GIÁ LẺ';
+    }
+
+    function getProductInitials(name) {
+      const words = normalizeCell(name).split(/\s+/).filter(Boolean);
+      if (words.length >= 2) return (words[0][0] + words[1][0]).toUpperCase();
+      return (words[0] || '?').slice(0, 2).toUpperCase();
+    }
+
+    function getImagePaths(product) {
+      const slug = product.slug || slugify(product.name);
+      const exts = ['webp', 'jpg', 'jpeg', 'png'];
+      return exts.map(ext => `images/${slug}.${ext}`);
+    }
+
+    function getProductImageSrc(product) {
+      if (product.image) return product.image;
+      return null;
+    }
+
+    function ensureProductIds(data) {
+      data.sections.forEach(section => {
+        section.products.forEach((product, idx) => {
+          if (!product.id) {
+            product.id = `${section.id}-${product.stt || idx + 1}-${product.slug || slugify(product.name)}`;
+          }
+          if (product.hidden === undefined) product.hidden = false;
+          if (product.image === undefined) product.image = null;
+        });
+      });
+      data.totalProducts = data.sections.reduce((sum, s) => sum + s.products.filter(p => !p.hidden).length, 0);
+      return data;
+    }
+
+    function createImageElement(product, sectionIndex, className) {
+      const customSrc = getProductImageSrc(product);
+      if (customSrc) {
+        const img = document.createElement('img');
+        img.className = className || '';
+        img.alt = product.name;
+        img.loading = 'lazy';
+        img.src = customSrc;
+        img.onerror = () => img.replaceWith(createPlaceholder(product, sectionIndex));
+        return img;
+      }
+
+      const img = document.createElement('img');
+      img.className = className || '';
+      img.alt = product.name;
+      img.loading = 'lazy';
+
+      const paths = getImagePaths(product);
+      let pathIndex = 0;
+
+      function tryNext() {
+        if (pathIndex < paths.length) {
+          img.src = paths[pathIndex++];
+        } else {
+          img.replaceWith(createPlaceholder(product, sectionIndex));
+        }
+      }
+
+      img.onerror = tryNext;
+      tryNext();
+      return img;
+    }
+
+    function createPlaceholder(product, sectionIndex) {
+      const [c1, c2] = getCategoryColor(sectionIndex);
+      const div = document.createElement('div');
+      div.className = 'card-placeholder';
+      div.style.background = `linear-gradient(135deg, ${c1}, ${c2})`;
+      div.innerHTML = `${getProductInitials(product.name)}<span>Chưa có ảnh</span>`;
+      return div;
+    }
+
+    // ── Excel Parser ──
+
+    function isColumnHeaderRow(cells) {
+      const joined = cells.map(normalizeCell).join(' ').toUpperCase();
+      return joined.includes('STT') && (joined.includes('TÊN SP') || joined.includes('TEN SP'));
+    }
+
+    function isCategoryHeaderRow(cells) {
+      const nonEmpty = cells.map(normalizeCell).filter(Boolean);
+      if (!nonEmpty.length || isColumnHeaderRow(cells)) return false;
+      const first = normalizeCell(cells[0]);
+      if (!first || /^\d+$/.test(first)) return false;
+      if (SKIP_CATEGORY_PATTERNS.some(re => re.test(first))) return false;
+      const hasPrice = cells.some((c, i) => i > 1 && normalizeCell(c) && parseNumber(c) !== null);
+      if (hasPrice) return false;
+      const upper = first.toUpperCase();
+      return upper.includes('ZALO') || (first === upper && /[A-ZÀ-Ỹ]/.test(first) && first.length > 5);
+    }
+
+    function isNoteRow(cells, section) {
+      const first = normalizeCell(cells[0]);
+      if (!first || isColumnHeaderRow(cells) || isCategoryHeaderRow(cells)) return false;
+      if (/^\d+$/.test(first)) return false;
+      if (!section || section.products.length > 0) return false;
+      return cells.slice(1).every(c => !normalizeCell(c));
+    }
+
+    function isDataRow(cells) {
+      const stt = normalizeCell(cells[0]);
+      const name = normalizeCell(cells[1]);
+      return Boolean(stt && name && /^\d+$/.test(stt));
+    }
+
+    function extractColumns(cells) {
+      const cols = cells.map(normalizeCell).filter(Boolean);
+      return cols.length > 0 ? cols : DEFAULT_COLUMNS;
+    }
+
+    function parseRows(rows) {
+      const sections = [];
+      let currentSection = null;
+      let currentColumns = [...DEFAULT_COLUMNS];
+
+      for (const row of rows) {
+        const cells = Array.isArray(row) ? row : [];
+        const normalized = cells.map(normalizeCell);
+        if (normalized.every(c => !c)) continue;
+
+        if (isColumnHeaderRow(normalized)) {
+          currentColumns = extractColumns(normalized);
+          if (currentSection && currentSection.products.length === 0) {
+            currentSection.columns = [...currentColumns];
+          }
+          continue;
+        }
+
+        if (isCategoryHeaderRow(normalized)) {
+          const title = normalized.find(c => c) || '';
+          currentSection = {
+            id: slugify(cleanCategoryTitle(title)),
+            title,
+            displayTitle: cleanCategoryTitle(title),
+            note: '',
+            columns: [...currentColumns],
+            products: []
+          };
+          sections.push(currentSection);
+          continue;
+        }
+
+        if (currentSection && isNoteRow(normalized, currentSection)) {
+          currentSection.note = normalized[0];
+          continue;
+        }
+
+        if (currentSection && isDataRow(normalized)) {
+          const prices = normalized.slice(2);
+          const priceMap = {};
+          currentColumns.slice(2).forEach((col, i) => {
+            priceMap[col] = parseNumber(prices[i]);
+          });
+          const name = normalized[1];
+          const sectionId = slugify(cleanCategoryTitle(currentSection.title));
+          currentSection.products.push({
+            id: `${sectionId}-${normalized[0]}-${slugify(name)}`,
+            stt: normalized[0],
+            name,
+            slug: slugify(name),
+            image: null,
+            hidden: false,
+            priceRetail: parseNumber(prices[0]),
+            prices: priceMap
+          });
+        }
+      }
+
+      return sections.filter(s => s.products.length > 0);
+    }
+
+    function buildCatalogData(sections, sourceFile) {
+      return {
+        generatedAt: new Date().toISOString(),
+        sourceFile: sourceFile || 'upload',
+        company: 'CÔNG TY TNHH AN TÍN LỘC',
+        hotline: '0839 865 869 - 0563 547 360',
+        totalProducts: sections.reduce((sum, s) => sum + s.products.length, 0),
+        sections
+      };
+    }
+
+    // ── Render ──
+
+    function filterSections(sections) {
+      let result = sections;
+
+      if (!isAdminLoggedIn()) {
+        result = result.map(section => ({
+          ...section,
+          products: section.products.filter(p => !p.hidden)
+        })).filter(s => s.products.length > 0);
+      }
+
+      if (!searchQuery) return result;
+      const q = searchQuery.toLowerCase();
+      return result
+        .map(section => ({
+          ...section,
+          products: section.products.filter(p =>
+            p.name.toLowerCase().includes(q) ||
+            section.displayTitle.toLowerCase().includes(q)
+          )
+        }))
+        .filter(s => s.products.length > 0);
+    }
+
+    function findProductById(productId) {
+      for (const section of catalogData.sections) {
+        const product = section.products.find(p => p.id === productId);
+        if (product) return { product, section };
+      }
+      return null;
+    }
+
+    function renderCatalog() {
+      if (!catalogData) return;
+
+      const filtered = filterSections(catalogData.sections);
+      catalog.innerHTML = '';
+
+      if (filtered.length === 0) {
+        noResults.classList.add('visible');
+        return;
+      }
+      noResults.classList.remove('visible');
+
+      if (currentView === 'grid') {
+        filtered.forEach((section, si) => {
+          const sectionEl = document.createElement('section');
+          sectionEl.className = 'category-section';
+          sectionEl.id = 'cat-' + section.id;
+
+          const header = document.createElement('div');
+          header.className = 'category-header';
+          header.innerHTML = `
+            <h2>${section.displayTitle}</h2>
+            <span class="count">${section.products.length} SP</span>
+          `;
+          sectionEl.appendChild(header);
+
+          if (section.note) {
+            const note = document.createElement('p');
+            note.className = 'category-note';
+            note.textContent = section.note;
+            sectionEl.appendChild(note);
+          }
+
+          const grid = document.createElement('div');
+          grid.className = 'product-grid';
+
+          section.products.forEach(product => {
+            const card = document.createElement('article');
+            card.className = 'product-card' + (isAdminLoggedIn() ? ' admin-card' : '');
+            if (product.hidden) card.classList.add('is-hidden');
+
+            card.addEventListener('click', () => openModal(product, section, si));
+
+            if (isAdminLoggedIn()) {
+              const editBtn = document.createElement('button');
+              editBtn.className = 'card-edit-btn';
+              editBtn.textContent = '✏️';
+              editBtn.title = 'Chỉnh sửa';
+              editBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                openEditModal(product, section);
+              });
+              card.appendChild(editBtn);
+            }
+
+            const imgWrap = document.createElement('div');
+            imgWrap.className = 'card-image';
+            imgWrap.appendChild(createImageElement(product, si));
+
+            const body = document.createElement('div');
+            body.className = 'card-body';
+            body.innerHTML = `
+              <div class="card-name">${escapeHtml(product.name)}</div>
+              <div class="card-price">
+                ${formatPrice(product.priceRetail)}
+                <small> / ${escapeHtml(getPrimaryPriceLabel(section))}</small>
+              </div>
+            `;
+
+            card.appendChild(imgWrap);
+            card.appendChild(body);
+            grid.appendChild(card);
+          });
+
+          sectionEl.appendChild(grid);
+          catalog.appendChild(sectionEl);
+        });
+      } else {
+        filtered.forEach(section => {
+          const wrap = document.createElement('div');
+          wrap.className = 'section-table';
+
+          const title = document.createElement('div');
+          title.className = 'section-title';
+          title.textContent = section.title;
+          wrap.appendChild(title);
+
+          const table = document.createElement('table');
+          table.className = 'data-table';
+
+          const columns = section.columns.length ? section.columns : DEFAULT_COLUMNS;
+          const priceCols = getPriceColumns(section);
+          const thead = document.createElement('thead');
+          const headerRow = document.createElement('tr');
+          columns.slice(0, 2).forEach(col => {
+            const th = document.createElement('th');
+            th.textContent = col;
+            headerRow.appendChild(th);
+          });
+          priceCols.forEach(col => {
+            const th = document.createElement('th');
+            th.textContent = col;
+            headerRow.appendChild(th);
+          });
+          thead.appendChild(headerRow);
+          table.appendChild(thead);
+
+          const tbody = document.createElement('tbody');
+          section.products.forEach(product => {
+            const tr = document.createElement('tr');
+            const tdStt = document.createElement('td');
+            tdStt.textContent = product.stt;
+            tr.appendChild(tdStt);
+
+            const tdName = document.createElement('td');
+            tdName.className = 'name';
+            tdName.textContent = product.name;
+            tr.appendChild(tdName);
+
+            priceCols.forEach(col => {
+              const td = document.createElement('td');
+              td.className = 'price';
+              td.textContent = formatPrice(product.prices[col]).replace('đ', '');
+              tr.appendChild(td);
+            });
+            tbody.appendChild(tr);
+          });
+          table.appendChild(tbody);
+
+          const scrollWrap = document.createElement('div');
+          scrollWrap.className = 'table-scroll-wrap';
+          scrollWrap.appendChild(table);
+          wrap.appendChild(scrollWrap);
+          catalog.appendChild(wrap);
+        });
+      }
+    }
+
+    function renderCategoryNav() {
+      if (!catalogData) return;
+      categoryNav.innerHTML = '';
+
+      const allChip = document.createElement('button');
+      allChip.className = 'cat-chip active';
+      allChip.textContent = 'Tất cả';
+      allChip.addEventListener('click', () => {
+        document.querySelectorAll('.cat-chip').forEach(c => c.classList.remove('active'));
+        allChip.classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+      categoryNav.appendChild(allChip);
+
+      catalogData.sections.forEach(section => {
+        const chip = document.createElement('button');
+        chip.className = 'cat-chip';
+        chip.textContent = section.displayTitle;
+        chip.addEventListener('click', () => {
+          document.querySelectorAll('.cat-chip').forEach(c => c.classList.remove('active'));
+          chip.classList.add('active');
+          const el = document.getElementById('cat-' + section.id);
+          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+        categoryNav.appendChild(chip);
+      });
+    }
+
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    function updateStats() {
+      if (!catalogData) return;
+      const visibleCount = catalogData.sections.reduce(
+        (sum, s) => sum + s.products.filter(p => !p.hidden).length, 0
+      );
+      document.getElementById('totalProducts').textContent = isAdminLoggedIn()
+        ? catalogData.sections.reduce((sum, s) => sum + s.products.length, 0)
+        : visibleCount;
+      document.getElementById('totalCategories').textContent = catalogData.sections.length;
+      document.getElementById('companyName').textContent = catalogData.company || 'An Tín Lộc';
+      document.getElementById('companyHotline').textContent =
+        'Nguyên liệu pha chế — Hotline/Zalo: ' + (catalogData.hotline || '0839 865 869');
+    }
+
+    function loadCatalog(data, options = {}) {
+      catalogData = ensureProductIds(JSON.parse(JSON.stringify(data)));
+      if (options.isBase) baseCatalogData = JSON.parse(JSON.stringify(catalogData));
+      loadingState.style.display = 'none';
+      toolbar.style.display = 'flex';
+      updateStats();
+      renderCategoryNav();
+      renderCatalog();
+      updateAdminUI();
+    }
+
+    // ── Modal ──
+
+    function openModal(product, section, sectionIndex) {
+      currentModalProduct = product;
+      currentModalSection = section;
+      currentModalSectionIndex = sectionIndex;
+
+      document.getElementById('modalCategory').textContent = section.displayTitle;
+      document.getElementById('modalName').textContent = product.name;
+      document.getElementById('modalPriceMain').innerHTML =
+        formatPrice(product.priceRetail) + ' <small>' + escapeHtml(getPrimaryPriceLabel(section)) + '</small>';
+
+      const modalImg = document.getElementById('modalImage');
+      const wrap = document.getElementById('modalImageWrap');
+      wrap.querySelectorAll('.card-placeholder').forEach(el => el.remove());
+
+      const customSrc = getProductImageSrc(product);
+      if (customSrc) {
+        modalImg.style.display = '';
+        modalImg.src = customSrc;
+        modalImg.onerror = () => showModalPlaceholder(product, sectionIndex);
+      } else {
+        const paths = getImagePaths(product);
+        let idx = 0;
+        modalImg.style.display = '';
+        modalImg.onerror = () => {
+          if (idx < paths.length) {
+            modalImg.src = paths[idx++];
+          } else {
+            modalImg.style.display = 'none';
+            showModalPlaceholder(product, sectionIndex);
+          }
+        };
+        modalImg.onload = () => wrap.querySelectorAll('.card-placeholder').forEach(el => el.remove());
+        modalImg.src = paths[idx++];
+      }
+
+      const tbody = document.getElementById('modalPriceBody');
+      tbody.innerHTML = '';
+      getPriceColumns(section).forEach(col => {
+        const val = product.prices[col];
+        if (val === null || val === undefined) return;
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<th>${escapeHtml(col)}</th><td>${formatPrice(val)}</td>`;
+        tbody.appendChild(tr);
+      });
+
+      document.getElementById('modalAdminActions').style.display = isAdminLoggedIn() ? 'block' : 'none';
+      modalOverlay.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function showModalPlaceholder(product, sectionIndex) {
+      const wrap = document.getElementById('modalImageWrap');
+      if (wrap.querySelector('.card-placeholder')) return;
+      const placeholder = createPlaceholder(product, sectionIndex);
+      placeholder.style.aspectRatio = '4/3';
+      wrap.insertBefore(placeholder, document.getElementById('modalImage'));
+    }
+
+    function closeModal() {
+      modalOverlay.classList.remove('open');
+      document.body.style.overflow = '';
+      const placeholder = document.getElementById('modalImageWrap').querySelector('.card-placeholder');
+      if (placeholder) placeholder.remove();
+    }
+
+    modalClose.addEventListener('click', closeModal);
+    modalOverlay.addEventListener('click', e => { if (e.target === modalOverlay) closeModal(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+    // ── Search ──
+
+    searchInput.addEventListener('input', e => {
+      searchQuery = e.target.value.trim();
+      renderCatalog();
+    });
+
+    // ── Category toggle ──
+
+    const btnCatToggle = document.getElementById('btnCatToggle');
+    const categoryPanel = document.getElementById('categoryPanel');
+
+    function setCategoryPanelCollapsed(collapsed) {
+      categoryPanel.classList.toggle('collapsed', collapsed);
+      btnCatToggle.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+      btnCatToggle.innerHTML = collapsed
+        ? 'Danh mục <span class="toggle-icon">▼</span>'
+        : 'Ẩn danh mục <span class="toggle-icon">▼</span>';
+      localStorage.setItem(CAT_COLLAPSED_KEY, collapsed ? '1' : '0');
+    }
+
+    btnCatToggle.addEventListener('click', () => {
+      setCategoryPanelCollapsed(!categoryPanel.classList.contains('collapsed'));
+    });
+
+    if (localStorage.getItem(CAT_COLLAPSED_KEY) === '1') {
+      setCategoryPanelCollapsed(true);
+    }
+
+    // ── View toggle ──
+
+    document.getElementById('btnViewToggle').addEventListener('click', () => {
+      currentView = currentView === 'grid' ? 'table' : 'grid';
+      document.getElementById('btnViewToggle').textContent =
+        currentView === 'grid' ? '📋 Bảng giá' : '🛍️ Catalog';
+      renderCatalog();
+    });
+
+    // ── Upload (Admin) ──
+
+    document.getElementById('btnUpload').addEventListener('click', () => {
+      uploadPanel.classList.toggle('open');
+    });
+
+    document.getElementById('btnImportExcel').addEventListener('click', () => {
+      uploadPanel.classList.add('open');
+      uploadPanel.scrollIntoView({ behavior: 'smooth' });
+    });
+
+    uploadZone.addEventListener('click', () => fileInput.click());
+    uploadZone.addEventListener('dragover', e => { e.preventDefault(); uploadZone.classList.add('dragover'); });
+    uploadZone.addEventListener('dragleave', () => uploadZone.classList.remove('dragover'));
+    uploadZone.addEventListener('drop', e => {
+      e.preventDefault();
+      uploadZone.classList.remove('dragover');
+      if (e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]);
+    });
+    fileInput.addEventListener('change', e => { if (e.target.files[0]) handleFile(e.target.files[0]); });
+
+    function showError(msg) {
+      errorMsg.textContent = msg;
+      errorMsg.classList.add('visible');
+    }
+
+    function hideError() {
+      errorMsg.classList.remove('visible');
+    }
+
+    function handleFile(file) {
+      hideError();
+      const ext = file.name.split('.').pop().toLowerCase();
+      if (!['xlsx', 'xls', 'xlsm'].includes(ext)) {
+        showError('Vui lòng chọn file Excel (.xlsx, .xls)');
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = e => {
+        try {
+          const data = new Uint8Array(e.target.result);
+          const workbook = XLSX.read(data, { type: 'array' });
+          const sheet = workbook.Sheets[workbook.SheetNames[0]];
+          const rows = XLSX.utils.sheet_to_json(sheet, { header: 1, defval: '' });
+          const sections = parseRows(rows);
+          if (!sections.length) {
+            showError('Không tìm thấy dữ liệu sản phẩm trong file.');
+            return;
+          }
+          loadCatalog(buildCatalogData(sections, file.name));
+          saveDraft();
+          uploadPanel.classList.remove('open');
+          showToast('Đã import Excel! Nhấn "Lưu & Tải JSON" để cập nhật lên web.');
+        } catch (err) {
+          showError('Không thể đọc file: ' + err.message);
+        }
+      };
+      reader.readAsArrayBuffer(file);
+    }
+
+    // ── Admin Auth ──
+
+    function isAdminLoggedIn() {
+      try {
+        const session = JSON.parse(sessionStorage.getItem(ADMIN_SESSION_KEY));
+        return session && session.exp > Date.now();
+      } catch {
+        return false;
+      }
+    }
+
+    function setAdminSession() {
+      sessionStorage.setItem(ADMIN_SESSION_KEY, JSON.stringify({ exp: Date.now() + 86400000 }));
+      document.body.classList.add('is-admin');
+    }
+
+    function clearAdminSession() {
+      sessionStorage.removeItem(ADMIN_SESSION_KEY);
+      document.body.classList.remove('is-admin');
+    }
+
+    function updateAdminUI() {
+      if (isAdminLoggedIn()) {
+        document.body.classList.add('is-admin');
+      } else {
+        document.body.classList.remove('is-admin');
+      }
+      if (catalogData) {
+        updateStats();
+        renderCatalog();
+      }
+    }
+
+    function openLoginModal() {
+      document.getElementById('loginPassword').value = '';
+      document.getElementById('loginError').classList.remove('visible');
+      document.getElementById('loginOverlay').classList.add('open');
+      document.getElementById('loginPassword').focus();
+    }
+
+    function closeLoginModal() {
+      document.getElementById('loginOverlay').classList.remove('open');
+    }
+
+    document.getElementById('adminLoginFab').addEventListener('click', openLoginModal);
+    document.getElementById('loginCancel').addEventListener('click', closeLoginModal);
+    document.getElementById('loginOverlay').addEventListener('click', e => {
+      if (e.target.id === 'loginOverlay') closeLoginModal();
+    });
+
+    document.getElementById('loginSubmit').addEventListener('click', () => {
+      const password = document.getElementById('loginPassword').value;
+      const loginError = document.getElementById('loginError');
+      if (password === adminConfig.adminPassword) {
+        setAdminSession();
+        closeLoginModal();
+        updateAdminUI();
+        showToast('Đăng nhập admin thành công!');
+      } else {
+        loginError.textContent = 'Mật khẩu không đúng';
+        loginError.classList.add('visible');
+      }
+    });
+
+    document.getElementById('loginPassword').addEventListener('keydown', e => {
+      if (e.key === 'Enter') document.getElementById('loginSubmit').click();
+    });
+
+    document.getElementById('btnLogout').addEventListener('click', () => {
+      clearAdminSession();
+      updateAdminUI();
+      showToast('Đã đăng xuất');
+    });
+
+    // ── Admin Save / Export / Import ──
+
+    function saveDraft() {
+      if (!catalogData || !isAdminLoggedIn()) return;
+      try {
+        localStorage.setItem(DRAFT_STORAGE_KEY, JSON.stringify(catalogData));
+      } catch (e) {
+        showToast('Cảnh báo: Dữ liệu quá lớn, hãy xuất JSON ngay!');
+      }
+    }
+
+    function exportCatalogJson() {
+      if (!catalogData) return;
+      catalogData.generatedAt = new Date().toISOString();
+      catalogData.totalProducts = catalogData.sections.reduce(
+        (sum, s) => sum + s.products.filter(p => !p.hidden).length, 0
+      );
+      const blob = new Blob([JSON.stringify(catalogData, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'products.json';
+      a.click();
+      URL.revokeObjectURL(url);
+      saveDraft();
+      showToast('Đã tải products.json! Upload file này lên GitHub để khách thấy thay đổi.');
+    }
+
+    document.getElementById('btnExportJson').addEventListener('click', exportCatalogJson);
+
+    document.getElementById('btnImportJson').addEventListener('click', () => {
+      document.getElementById('jsonImportInput').click();
+    });
+
+    document.getElementById('jsonImportInput').addEventListener('change', e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        try {
+          const data = JSON.parse(ev.target.result);
+          if (!data.sections) throw new Error('File JSON không hợp lệ');
+          loadCatalog(data);
+          saveDraft();
+          showToast('Đã nhập dữ liệu từ JSON');
+        } catch (err) {
+          showToast('Lỗi đọc JSON: ' + err.message);
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = '';
+    });
+
+    document.getElementById('btnResetData').addEventListener('click', () => {
+      if (!baseCatalogData) {
+        showToast('Không có dữ liệu gốc để khôi phục');
+        return;
+      }
+      if (confirm('Khôi phục dữ liệu gốc từ products.json? Mọi thay đổi chưa xuất sẽ mất.')) {
+        loadCatalog(JSON.parse(JSON.stringify(baseCatalogData)));
+        localStorage.removeItem(DRAFT_STORAGE_KEY);
+        showToast('Đã khôi phục dữ liệu gốc');
+      }
+    });
+
+    // ── Edit Product ──
+
+    function compressImage(file, maxWidth = 800, quality = 0.75) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = e => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement('canvas');
+            let w = img.width;
+            let h = img.height;
+            if (w > maxWidth) {
+              h = Math.round(h * maxWidth / w);
+              w = maxWidth;
+            }
+            canvas.width = w;
+            canvas.height = h;
+            canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.onerror = reject;
+          img.src = e.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function buildExtraPriceFields(section) {
+      const container = document.getElementById('editPricesExtra');
+      container.innerHTML = '';
+      const primaryLabel = getPrimaryPriceLabel(section);
+      getPriceColumns(section).filter(col => col !== primaryLabel).forEach(col => {
+        const div = document.createElement('div');
+        div.className = 'form-group';
+        div.innerHTML = `
+          <label>${escapeHtml(col)} (đ)</label>
+          <input type="number" data-price-col="${escapeHtml(col)}" min="0" step="1000" class="extra-price-input">
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    function populateCategorySelect(selectedId) {
+      const select = document.getElementById('editCategory');
+      select.innerHTML = '';
+      catalogData.sections.forEach(section => {
+        const opt = document.createElement('option');
+        opt.value = section.id;
+        opt.textContent = section.displayTitle;
+        if (section.id === selectedId) opt.selected = true;
+        select.appendChild(opt);
+      });
+    }
+
+    function updateEditImagePreview(src) {
+      const preview = document.getElementById('editImagePreview');
+      const hint = document.getElementById('imageUploadHint');
+      const removeBtn = document.getElementById('btnRemoveImage');
+      if (src) {
+        preview.src = src;
+        preview.style.display = 'block';
+        hint.style.display = 'none';
+        removeBtn.style.display = 'inline-flex';
+      } else {
+        preview.style.display = 'none';
+        preview.src = '';
+        hint.style.display = 'block';
+        removeBtn.style.display = 'none';
+      }
+    }
+
+    function openEditModal(product, section, isNew = false) {
+      if (!isAdminLoggedIn()) return;
+      isNewProduct = isNew;
+      editingProduct = product;
+      editingSectionId = section.id;
+      pendingImage = undefined;
+
+      document.getElementById('editModalTitle').textContent = isNew ? 'Thêm sản phẩm mới' : 'Chỉnh sửa sản phẩm';
+      document.getElementById('editDelete').style.display = isNew ? 'none' : 'inline-flex';
+      document.getElementById('editCategoryGroup').style.display = isNew ? 'block' : 'none';
+
+      populateCategorySelect(section.id);
+      document.getElementById('editName').value = product.name || '';
+      document.getElementById('editPriceRetailLabel').textContent =
+        getPrimaryPriceLabel(section) + ' (đ)';
+      document.getElementById('editPriceRetail').value = product.priceRetail ?? '';
+      document.getElementById('editHidden').checked = !!product.hidden;
+
+      buildExtraPriceFields(section);
+      document.querySelectorAll('.extra-price-input').forEach(input => {
+        const col = input.dataset.priceCol;
+        input.value = product.prices && product.prices[col] != null ? product.prices[col] : '';
+      });
+
+      updateEditImagePreview(product.image || null);
+      document.getElementById('editOverlay').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeEditModal() {
+      document.getElementById('editOverlay').classList.remove('open');
+      document.body.style.overflow = '';
+      editingProduct = null;
+      pendingImage = undefined;
+    }
+
+    document.getElementById('editCancel').addEventListener('click', closeEditModal);
+    document.getElementById('editOverlay').addEventListener('click', e => {
+      if (e.target.id === 'editOverlay') closeEditModal();
+    });
+
+    document.getElementById('imageUploadArea').addEventListener('click', () => {
+      document.getElementById('editImageInput').click();
+    });
+
+    document.getElementById('editImageInput').addEventListener('change', async e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      if (file.size > 5 * 1024 * 1024) {
+        showToast('Ảnh quá lớn! Tối đa 5MB');
+        return;
+      }
+      try {
+        pendingImage = await compressImage(file);
+        updateEditImagePreview(pendingImage);
+      } catch {
+        showToast('Không thể xử lý ảnh');
+      }
+      e.target.value = '';
+    });
+
+    document.getElementById('btnRemoveImage').addEventListener('click', () => {
+      pendingImage = null;
+      updateEditImagePreview(null);
+    });
+
+    document.getElementById('editForm').addEventListener('submit', e => {
+      e.preventDefault();
+      if (!editingProduct || !catalogData) return;
+
+      const name = document.getElementById('editName').value.trim();
+      if (!name) {
+        showToast('Vui lòng nhập tên sản phẩm');
+        return;
+      }
+
+      let targetSection = catalogData.sections.find(s => s.id === editingSectionId);
+      if (isNewProduct) {
+        const catId = document.getElementById('editCategory').value;
+        targetSection = catalogData.sections.find(s => s.id === catId);
+        if (!targetSection) return;
+      }
+
+      const priceRetail = parseNumber(document.getElementById('editPriceRetail').value);
+      const prices = { ...(editingProduct.prices || {}) };
+      const primaryLabel = getPrimaryPriceLabel(targetSection);
+      prices[primaryLabel] = priceRetail;
+      editingProduct.priceRetail = priceRetail;
+
+      document.querySelectorAll('.extra-price-input').forEach(input => {
+        const col = input.dataset.priceCol;
+        prices[col] = parseNumber(input.value);
+      });
+
+      editingProduct.name = name;
+      editingProduct.slug = slugify(name);
+      editingProduct.hidden = document.getElementById('editHidden').checked;
+      editingProduct.prices = prices;
+
+      if (pendingImage !== undefined) {
+        editingProduct.image = pendingImage;
+      }
+
+      if (isNewProduct) {
+        const maxStt = targetSection.products.reduce((m, p) => Math.max(m, parseInt(p.stt) || 0), 0);
+        editingProduct.stt = String(maxStt + 1);
+        editingProduct.id = `${targetSection.id}-${editingProduct.stt}-${editingProduct.slug}`;
+        targetSection.products.push(editingProduct);
+      }
+
+      saveDraft();
+      closeEditModal();
+      closeModal();
+      updateStats();
+      renderCategoryNav();
+      renderCatalog();
+      showToast(isNewProduct ? 'Đã thêm sản phẩm!' : 'Đã lưu thay đổi!');
+    });
+
+    document.getElementById('editDelete').addEventListener('click', () => {
+      if (!editingProduct || !confirm('Xóa sản phẩm này?')) return;
+      const section = catalogData.sections.find(s => s.id === editingSectionId);
+      if (section) {
+        section.products = section.products.filter(p => p.id !== editingProduct.id);
+      }
+      saveDraft();
+      closeEditModal();
+      closeModal();
+      updateStats();
+      renderCategoryNav();
+      renderCatalog();
+      showToast('Đã xóa sản phẩm');
+    });
+
+    document.getElementById('btnAddProduct').addEventListener('click', () => {
+      if (!catalogData || !catalogData.sections.length) return;
+      const section = catalogData.sections[0];
+      const newProduct = {
+        id: 'new-' + Date.now(),
+        stt: '0',
+        name: '',
+        slug: '',
+        image: null,
+        hidden: false,
+        priceRetail: null,
+        prices: { 'GIÁ LẺ': null, 'GIÁ 1 TH': null, 'GIÁ 3 TH': null, 'GIÁ 5 TH': null }
+      };
+      openEditModal(newProduct, section, true);
+    });
+
+    document.getElementById('btnEditFromModal').addEventListener('click', () => {
+      if (currentModalProduct && currentModalSection) {
+        closeModal();
+        openEditModal(currentModalProduct, currentModalSection);
+      }
+    });
+
+    // ── Toast ──
+
+    let toastTimer = null;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 3500);
+    }
+
+    // ── Init ──
+
+    async function init() {
+      try {
+        const configRes = await fetch('config.json');
+        if (configRes.ok) {
+          adminConfig = await configRes.json();
+        }
+      } catch { /* use default password */ }
+
+      if (isAdminLoggedIn()) {
+        document.body.classList.add('is-admin');
+      }
+
+      let data = null;
+
+      try {
+        const res = await fetch('products.json');
+        if (!res.ok) throw new Error('not found');
+        data = await res.json();
+        loadCatalog(data, { isBase: true });
+      } catch {
+        loadingState.innerHTML = `
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"/>
+          </svg>
+          <p>Chưa có dữ liệu. Admin đăng nhập để import Excel hoặc JSON.</p>
+        `;
+        return;
+      }
+
+      if (isAdminLoggedIn()) {
+        try {
+          const draft = localStorage.getItem(DRAFT_STORAGE_KEY);
+          if (draft) {
+            const draftData = JSON.parse(draft);
+            if (draftData.generatedAt >= (data.generatedAt || '')) {
+              loadCatalog(draftData);
+            }
+          }
+        } catch { /* ignore corrupt draft */ }
+      }
+    }
+
+    init();
+  </script>
+</body>
+</html>
