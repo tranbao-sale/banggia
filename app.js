@@ -664,7 +664,7 @@ function openModal(product, section, sectionIndex) {
   document.getElementById('modalCategory').textContent = section.displayTitle;
   document.getElementById('modalName').textContent = product.name;
   document.getElementById('modalPriceMain').innerHTML =
-    formatPrice(product.priceRetail) + ' <small>' + escapeHtml(getPrimaryPriceLabel(section)) + '</small>';
+    formatPrice(product.priceRetail) + ' <small>/ SP (' + escapeHtml(getPrimaryPriceLabel(section)) + '</small>';
 
   const modalImg = document.getElementById('modalImage');
   const wrap = document.getElementById('modalImageWrap');
@@ -696,9 +696,9 @@ function openModal(product, section, sectionIndex) {
   getPriceColumns(section).forEach(col => {
     const val = product.prices[col];
     if (val === null || val === undefined) return;
-    const tr = document.createElement('tr');
-    tr.innerHTML = `<th>${escapeHtml(col)}</th><td>${formatPrice(val)}</td>`;
-    tbody.appendChild(tr);
+  const tr = document.createElement('tr');
+        tr.innerHTML = `<th>${escapeHtml(col)}</th><td>${formatPrice(val)} <span style="font-size: 0.85em; color: #6b7280; font-weight: 500;">/ SP</span></td>`;
+        tbody.appendChild(tr);
   });
 
   document.getElementById('modalAdminActions').style.display = isAdminLoggedIn() ? 'block' : 'none';
