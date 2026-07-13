@@ -664,7 +664,7 @@ function openModal(product, section, sectionIndex) {
   document.getElementById('modalCategory').textContent = section.displayTitle;
   document.getElementById('modalName').textContent = product.name;
   document.getElementById('modalPriceMain').innerHTML =
-    formatPrice(product.priceRetail) + ' <small>/ SP (' + escapeHtml(getPrimaryPriceLabel(section)) + '</small>';
+    formatPrice(product.priceRetail) + ' <small>/ SP (' + escapeHtml(getPrimaryPriceLabel(section)) + '</small>'+')';
 
   const modalImg = document.getElementById('modalImage');
   const wrap = document.getElementById('modalImageWrap');
