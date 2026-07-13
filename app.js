@@ -522,7 +522,7 @@ function renderCatalog() {
           <div class="card-name">${escapeHtml(product.name)}</div>
           <div class="card-price">
             ${formatPrice(product.priceRetail)}
-            <small> / ${escapeHtml(getPrimaryPriceLabel(section))}</small>
+            <small> / Sản phẩm ${escapeHtml(getPrimaryPriceLabel(section))}</small>
           </div>
         `;
 
